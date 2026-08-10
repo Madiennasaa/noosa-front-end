@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noora · Quran — Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#F6F4EF;
+    --charcoal:#FFFFFF;
+    --panel:#FFFFFF;
+    --panel-2:#F3F0E9;
+    --hair:#E3DECF;
+    --gold:#B8903A;
+    --gold-soft:#9C7A2E;
+    --gold-dim:#C9A24B;
+    --cream:#231F17;
+    --cream-dim:#786E5C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:
+      radial-gradient(1200px 500px at 90% -10%, rgba(201,162,75,0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(201,162,75,0.06), transparent 55%),
+      var(--ink);
+    color:var(--cream);
+    font-family:'Manrope',ui-sans-serif,system-ui,sans-serif;
+  }
+  .font-display{font-family:'Cormorant Garamond', serif;}
+  .hairline{border-color:var(--hair);}
+  .panel{
+    background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+    border:1px solid var(--hair);
+  }
+  .gold-text{color:var(--gold-soft);}
+  .muted{color:var(--cream-dim);}
+  .gold-btn{
+    background:linear-gradient(180deg, var(--gold-soft), var(--gold));
+    color:#1A1508;
+  }
+  .gold-btn:hover{filter:brightness(1.06);}
+  .ghost-btn{
+    border:1px solid var(--hair);
+    color:var(--cream-dim);
+  }
+  .ghost-btn:hover{border-color:var(--gold-dim); color:var(--gold-soft);}
+  .tab-active{
+    background:linear-gradient(180deg, rgba(201,162,75,0.16), rgba(201,162,75,0.04));
+    border:1px solid var(--gold-dim);
+    color:var(--gold-soft);
+  }
+  .tab-idle{
+    border:1px solid var(--hair);
+    color:var(--cream-dim);
+  }
+  .divider-star{
+    display:flex; align-items:center; gap:14px;
+  }
+  .divider-star .line{ flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--hair) 20%, var(--hair) 80%, transparent); }
+  ::-webkit-scrollbar{width:8px; height:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:var(--hair); border-radius:8px;}
+  input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(0.7) sepia(1) saturate(3) hue-rotate(0deg);}
+  .card-hover{transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+  .card-hover:hover{transform:translateY(-2px); border-color:var(--gold-dim); box-shadow:0 12px 30px -14px rgba(201,162,75,0.25);}
+  .star-badge{
+    width:34px;height:34px;border-radius:9999px;
+    background:radial-gradient(circle at 30% 30%, rgba(231,206,134,0.35), rgba(201,162,75,0.08));
+    border:1px solid var(--gold-dim);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .materi-item{
+    display:block; width:100%; text-align:left;
+    padding:10px 12px; border-radius:10px;
+    font-size:13px; line-height:1.4;
+    border:1px solid transparent;
+    color:var(--cream);
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .materi-item:hover{ background:rgba(201,162,75,0.08); }
+  .materi-item.materi-active{
+    background:linear-gradient(180deg, rgba(201,162,75,0.16), rgba(201,162,75,0.05));
+    border-color:var(--gold-dim);
+    color:var(--gold-soft);
+    font-weight:700;
+  }
+  .assign-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 14px; border-radius:12px;
+    border:1px solid var(--hair); background:var(--panel);
+    margin-bottom:10px;
+  }
+  .status-pill{
+    font-size:10px; font-weight:700; letter-spacing:.03em;
+    padding:4px 10px; border-radius:9999px; white-space:nowrap;
+  }
+  .status-done{ background:rgba(80,180,120,0.15); color:#5FAE7E; border:1px solid rgba(80,180,120,0.3); }
+  .status-pending{ background:rgba(201,162,75,0.15); color:#9C7A2E; border:1px solid rgba(201,162,75,0.3); }
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(20,17,10,0.55);
+    display:flex; align-items:center; justify-content:center;
+    z-index:60; padding:20px;
+    backdrop-filter:blur(2px);
+  }
+  .modal-box{
+    background:var(--panel); border:1px solid var(--hair); border-radius:18px;
+    max-width:560px; width:100%; max-height:85vh; overflow-y:auto;
+    box-shadow:0 24px 60px -18px rgba(35,31,23,0.35);
+  }
+  .btn-kembali{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 24px;
+    border-radius:9999px;
+    border:1.5px solid var(--hair);
+    color:var(--cream-dim);
+    font-size:14px; font-weight:600;
+    background:transparent;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn-kembali svg{ transition:transform .2s ease; }
+  .btn-kembali:hover{
+    border-color:var(--gold-dim);
+    color:var(--gold-soft);
+  }
+  .btn-kembali:hover svg{ transform:translateX(-2px); }
+  .status-pill-lg{
+    font-size:12px; font-weight:700; padding:8px 18px; border-radius:9999px; white-space:nowrap;
+  }
+  .btn-detail{
+    display:block; width:100%; text-align:center;
+    padding:12px 20px; border-radius:9999px;
+    border:1.5px solid var(--hair);
+    color:var(--gold-soft); font-weight:600; font-size:14px;
+    background:transparent;
+    transition:border-color .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn-detail:hover{ border-color:var(--gold-dim); background:rgba(201,162,75,0.08); }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- Top Nav -->
+<header class="sticky top-0 z-30 backdrop-blur-md border-b hairline" style="background:rgba(246,244,239,0.85);">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-[68px]">
+    <div class="flex items-center gap-3">
+      <button id="menuToggle" onclick="toggleMobileNav()" class="md:hidden w-9 h-9 rounded-full ghost-btn flex items-center justify-center shrink-0" aria-label="Buka menu">
+        <svg id="menuIconOpen" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="menuIconClose" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="hidden"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <img src="./noora-logo.png" alt="Noora Quran" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-[--hair]">
+      <div>
+        <p class="font-display text-2xl leading-none tracking-wide text-[--cream]">Noora <span class="gold-text">Quran</span></p>
+        <p class="text-[10px] tracking-[0.25em] muted uppercase mt-0.5">Learning Portal</p>
+      </div>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-1">
+      <a href="javascript:void(0)" id="navtab-home" onclick="goToView('dashboard')" class="flex items-center gap-2 px-4 py-2 rounded-full tab-active text-sm font-medium">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        Home
+      </a>
+      <a href="javascript:void(0)" id="navtab-programku" onclick="goToView('programku')" class="flex items-center gap-2 px-4 py-2 rounded-full tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        Programku
+      </a>
+      <a href="javascript:void(0)" class="flex items-center gap-2 px-4 py-2 rounded-full tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h6l4 4v14H8z"/><circle cx="15" cy="17" r="3.2"/></svg>
+        Sertifikat ku
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <div class="relative">
+        <button id="profileToggle" onclick="document.getElementById('profileMenu').classList.toggle('hidden')" class="w-9 h-9 rounded-full bg-gradient-to-br from-[--gold-soft] to-[--gold-dim] flex items-center justify-center text-[11px] font-bold text-[#1A1508]">ID</button>
+
+        <div id="profileMenu" class="hidden absolute right-0 top-12 w-56 rounded-xl border hairline bg-white shadow-xl overflow-hidden z-40" style="box-shadow:0 16px 40px -12px rgba(35,31,23,0.18);">
+          <div class="px-4 py-3 border-b hairline">
+            <p class="text-sm font-semibold">Irma Damayanti</p>
+            <p class="text-[11px] muted truncate">777irmadamayanti@gmail.com</p>
+          </div>
+          <a href="./profil.html" class="flex items-center gap-2.5 px-4 py-3 text-sm hover:bg-[--panel-2] transition">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B8903A" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+            Profil Saya
+          </a>
+          <button class="w-full flex items-center gap-2.5 px-4 py-3 text-sm hover:bg-[--panel-2] transition text-left" style="color:#B24444;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B24444" stroke-width="1.8"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            Keluar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav(){
+      document.getElementById('mobileNav').classList.toggle('hidden');
+      document.getElementById('menuIconOpen').classList.toggle('hidden');
+      document.getElementById('menuIconClose').classList.toggle('hidden');
+    }
+    document.addEventListener('click', function(e){
+      var toggle = document.getElementById('profileToggle');
+      var menu = document.getElementById('profileMenu');
+      if (!toggle.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+  </script>
+
+  <!-- Mobile nav dropdown -->
+  <nav id="mobileNav" class="hidden md:hidden border-t hairline px-4 py-3 space-y-1" style="background:rgba(246,244,239,0.98);">
+    <a href="javascript:void(0)" id="navtab-home-m" onclick="goToView('dashboard')" class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-active text-sm font-medium">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+      Home
+    </a>
+    <a href="javascript:void(0)" id="navtab-programku-m" onclick="goToView('programku')" class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      Programku
+    </a>
+    <a href="javascript:void(0)" class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h6l4 4v14H8z"/><circle cx="15" cy="17" r="3.2"/></svg>
+      Sertifikat ku
+    </a>
+  </nav>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-10">
+
+<div id="dashboardView">
+
+  <!-- Greeting hero -->
+  <section class="relative overflow-hidden panel rounded-2xl px-8 py-7 mb-8 card-hover">
+    <p class="text-xs tracking-[0.3em] uppercase muted mb-2">Assalamu'alaikum</p>
+    <h1 class="font-display text-4xl md:text-[2.6rem] leading-tight">
+      Selamat datang kembali, <span class="gold-text italic">Irma Damayanti</span>
+    </h1>
+    <p class="muted mt-2 max-w-xl text-sm">Lanjutkan perjalanan tilawahmu hari ini — satu ayat, satu langkah lebih dekat.</p>
+  </section>
+
+  <!-- Program tabs + panel -->
+  <section class="panel rounded-2xl mb-8 overflow-hidden">
+    <div class="flex flex-wrap items-center gap-2 px-6 pt-6">
+      <button id="progtab-mudud" data-program="mudud" onclick="switchProgram('mudud')" class="prog-tab tab-active px-5 py-2.5 rounded-full text-sm font-semibold transition">Mudud — Angkatan 3, 2026</button>
+      <button id="progtab-quranic" data-program="quranic" onclick="switchProgram('quranic')" class="prog-tab tab-idle px-5 py-2.5 rounded-full text-sm font-medium hover:text-[--gold-soft] transition">Quranic Arabic Level 1, 2026</button>
+    </div>
+
+    <div class="px-6 pt-6">
+      <p class="font-display italic text-lg gold-text mb-4" id="activeProgramLabel">Program Aktif — Mudud — Angkatan 3, 2026</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6 px-6 pb-6">
+
+      <!-- Materi -->
+      <div class="rounded-xl border hairline bg-[--charcoal] p-5">
+        <p class="font-display text-xl mb-1">Materi</p>
+        <p class="text-xs muted mb-4">Pilih materi untuk melihat rincian pembelajaran.</p>
+
+        <div class="flex rounded-full border hairline p-1 mb-4 text-xs font-semibold">
+          <button id="classtab-teori" data-class="teori" onclick="switchClass('teori')" class="class-tab tab-active flex-1 py-2 rounded-full transition">Kelas Teori</button>
+          <button id="classtab-praktik" data-class="praktik" onclick="switchClass('praktik')" class="class-tab muted flex-1 py-2 rounded-full transition">Kelas Praktik</button>
+        </div>
+
+        <div class="space-y-1 max-h-64 overflow-y-auto pr-1" id="materiList"></div>
+      </div>
+
+      <!-- PR / Ujian panel -->
+      <div class="rounded-xl border hairline bg-[--charcoal] p-5 flex flex-col">
+        <div class="flex gap-2 mb-6">
+          <button id="typetab-pr" data-type="pr" onclick="switchType('pr')" class="type-tab gold-btn flex-1 py-3 rounded-lg text-sm font-bold tracking-wide transition">PR</button>
+          <button id="typetab-ujian" data-type="ujian" onclick="switchType('ujian')" class="type-tab ghost-btn flex-1 py-3 rounded-lg text-sm font-semibold transition">Ujian</button>
+        </div>
+
+        <p class="font-display text-2xl mb-1" id="assignmentTitle">Daftar PR</p>
+        <p class="text-xs muted mb-5" id="assignmentSubtitle">&nbsp;</p>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+          <div class="relative flex-1">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B8903A" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="assignmentSearch" oninput="renderAssignment()" type="text" placeholder="Cari nama PR / ujian" class="w-full bg-[--panel] border hairline rounded-lg pl-9 pr-3 py-2.5 text-sm placeholder:text-[--cream-dim] focus:outline-none focus:border-[--gold-dim]">
+          </div>
+          <input id="assignmentDate" onchange="renderAssignment()" type="date" class="bg-[--panel] border hairline rounded-lg px-3 py-2.5 text-sm text-[--cream-dim] focus:outline-none focus:border-[--gold-dim]">
+          <button onclick="resetAssignmentFilters()" class="px-5 py-2.5 rounded-lg gold-btn text-sm font-bold">Reset</button>
+        </div>
+
+        <div id="assignmentContent" class="flex-1"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider-star my-10">
+    <div class="line"></div>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="#B8903A"><path d="M12 2L14 9L21 9L15.5 13.5L17.5 21L12 16.5L6.5 21L8.5 13.5L3 9L10 9L12 2Z"/></svg>
+    <div class="line"></div>
+  </div>
+
+  <!-- Stats -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+    <div class="panel rounded-2xl p-6 card-hover">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-xs tracking-widest uppercase muted mb-1">Total Program</p>
+          <p class="text-[11px] muted mb-4">Program yang kamu ikuti</p>
+        </div>
+        <div class="star-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9C7A2E" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></div>
+      </div>
+      <p class="font-display text-5xl gold-text">6 <span class="text-xl muted font-sans">Program</span></p>
+    </div>
+
+    <div class="panel rounded-2xl p-6 card-hover">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-xs tracking-widest uppercase muted mb-1">Terdaftar Program</p>
+          <p class="text-[11px] muted mb-4">Dalam proses seleksi / selesai</p>
+        </div>
+        <div class="star-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9C7A2E" stroke-width="1.8"><path d="m20 6-11 11-5-5"/></svg></div>
+      </div>
+      <p class="font-display text-5xl gold-text">6 <span class="text-xl muted font-sans">Program</span></p>
+    </div>
+
+    <div class="panel rounded-2xl p-6 card-hover">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-xs tracking-widest uppercase muted mb-1">Tidak Lolos Program</p>
+          <p class="text-[11px] muted mb-4">Pendaftaran gagal / ditolak</p>
+        </div>
+        <div class="star-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9C7A2E" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+      </div>
+      <p class="font-display text-5xl gold-text">0 <span class="text-xl muted font-sans">Program</span></p>
+    </div>
+  </section>
+
+  <!-- Status pendaftaran -->
+  <section class="panel rounded-2xl p-7 mb-10">
+    <p class="font-display text-2xl mb-1">Status Pendaftaranmu</p>
+    <p class="text-xs muted mb-6">Lihat status pendaftaran kamu di sini.</p>
+
+    <div class="space-y-5">
+      <div class="relative pl-6 border-l hairline">
+        <span class="absolute -left-[5px] top-1 w-[9px] h-[9px] rounded-full bg-[--gold]"></span>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <p class="font-semibold text-sm">Mudud — Angkatan 3, 2026</p>
+          <span class="text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full" style="background:rgba(80,180,120,0.15); color:#7FD9A0; border:1px solid rgba(80,180,120,0.3);">Diterima</span>
+        </div>
+        <span class="inline-block text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full mb-2" style="background:rgba(201,162,75,0.15); color:#9C7A2E; border:1px solid rgba(201,162,75,0.3);">Pengumuman</span>
+        <p class="text-sm muted leading-relaxed mb-2">Selamat! Anda berhasil lolos seleksi. Silakan ikuti kelas wajib dan kelas praktik sesuai jadwal yang telah ditentukan — <span class="text-[--cream] font-semibold">Senin, 2026, 11:00 WIB.</span></p>
+        <button onclick="openProgramDetail('mudud')" class="inline-flex items-center gap-1.5 text-sm font-semibold gold-text hover:gap-2.5 transition-all">
+          Lihat Detail
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="relative pl-6 border-l hairline">
+        <span class="absolute -left-[5px] top-1 w-[9px] h-[9px] rounded-full bg-[--gold-dim]"></span>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <p class="font-semibold text-sm">Tafkhim &amp; Tarqiq — Angkatan 3, 2025</p>
+          <span class="text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full" style="background:rgba(201,162,75,0.15); color:#9C7A2E; border:1px solid rgba(201,162,75,0.3);">Pemilihan Kelas Praktik</span>
+        </div>
+        <span class="inline-block text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full mb-2" style="background:rgba(201,162,75,0.15); color:#9C7A2E; border:1px solid rgba(201,162,75,0.3);">Pengumuman</span>
+        <p class="text-sm muted leading-relaxed mb-2">Selamat! Anda telah berhasil mendaftar pada program di Noora Quran. Silakan ikuti tahapan selanjutnya.</p>
+        <button onclick="openProgramDetail('tafkhim')" class="inline-flex items-center gap-1.5 text-sm font-semibold gold-text hover:gap-2.5 transition-all">
+          Lihat Detail
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program tersedia -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between mb-4">
+      <div>
+        <p class="font-display text-2xl">Program yang Tersedia</p>
+        <p class="text-xs muted">Berikut program yang bisa kamu ikuti selanjutnya.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="panel rounded-2xl p-6 card-hover">
+        <p class="font-display text-xl mb-1">Tajwid Advance <span class="muted text-sm font-sans">(testing nih)</span></p>
+        <p class="text-xs muted mb-4">08 Agustus 2026, 10:25 — 31 Agustus 2026, 10:25</p>
+        <p class="text-sm font-semibold mb-1">Deskripsi Program</p>
+        <p class="text-sm muted mb-5 leading-relaxed">Pendalaman kaidah tajwid tingkat lanjut untuk penyempurnaan bacaan.</p>
+        <button onclick="openProgramModal('tajwidAdvance')" class="inline-flex items-center gap-1.5 text-sm font-semibold gold-text hover:gap-2.5 transition-all">
+          Lihat Selengkapnya
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-star my-10">
+    <div class="line"></div>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="#B8903A"><path d="M12 2L14 9L21 9L15.5 13.5L17.5 21L12 16.5L6.5 21L8.5 13.5L3 9L10 9L12 2Z"/></svg>
+    <div class="line"></div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="panel rounded-2xl p-7 mb-16">
+    <p class="font-display text-2xl mb-1">Pertanyaan Umum</p>
+    <p class="text-xs muted mb-6">Seputar aplikasi Noora Quran.</p>
+
+    <div class="space-y-3">
+      <details class="group rounded-xl border hairline bg-[--charcoal] px-5 py-4 open:border-[--gold-dim]">
+        <summary class="flex items-center justify-between cursor-pointer text-sm font-semibold list-none">
+          Apa itu Noora — Quran?
+          <svg class="w-4 h-4 muted group-open:rotate-45 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p class="text-sm muted mt-3 leading-relaxed">Noora Quran adalah platform pembelajaran Al-Qur'an daring yang menghubungkan peserta dengan program tahsin, tajwid, dan bahasa Arab Al-Qur'an secara terstruktur.</p>
+      </details>
+
+      <details class="group rounded-xl border hairline bg-[--charcoal] px-5 py-4 open:border-[--gold-dim]">
+        <summary class="flex items-center justify-between cursor-pointer text-sm font-semibold list-none">
+          Bagaimana cara mendaftar di Noora — Quran?
+          <svg class="w-4 h-4 muted group-open:rotate-45 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p class="text-sm muted mt-3 leading-relaxed">Pilih program pada halaman "Program yang Tersedia", lengkapi formulir pendaftaran, lalu tunggu pengumuman hasil seleksi pada bagian Status Pendaftaranmu.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+<!-- /dashboardView -->
+
+<!-- ============ PROGRAM DETAIL VIEW (full page) ============ -->
+<div id="programDetailView" class="hidden">
+
+  <p class="font-display text-3xl mb-4">Detail Program</p>
+
+  <button onclick="closeProgramDetail()" class="btn-kembali mb-6">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Kembali
+  </button>
+
+  <!-- Info card -->
+  <section class="panel rounded-2xl p-7 mb-8">
+    <div class="flex items-start justify-between gap-4 mb-2">
+      <p class="font-display text-2xl" id="pd-title">—</p>
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="status-pill" id="pd-status-badge">—</span>
+        <button onclick="toggleDetailCollapse()" id="pd-collapse-btn" class="w-9 h-9 rounded-full ghost-btn flex items-center justify-center shrink-0" aria-label="Ciutkan">
+          <svg id="pd-collapse-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <span class="status-pill status-pending inline-block mb-6" id="pd-pengumuman-tag">Pengumuman</span>
+
+    <div id="pd-collapsible">
+      <div class="text-center mb-8">
+        <p class="text-xs tracking-widest uppercase muted mb-2">Status Seleksi</p>
+        <span class="status-pill" id="pd-status-badge-2">—</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 mb-8">
+        <div class="text-center md:text-left">
+          <p class="text-xs tracking-widest uppercase muted mb-1">Program</p>
+          <p class="text-sm font-semibold" id="pd-program">—</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p class="text-xs tracking-widest uppercase muted mb-1">Gelombang Program</p>
+          <p class="text-sm font-semibold" id="pd-gelombang">—</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p class="text-xs tracking-widest uppercase muted mb-1">Jadwal Program</p>
+          <p class="text-sm font-semibold" id="pd-jadwal">—</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p class="text-xs tracking-widest uppercase muted mb-1">Kuota Program</p>
+          <p class="text-sm font-semibold" id="pd-kuota">—</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p class="text-xs tracking-widest uppercase muted mb-1">Jadwal Placement</p>
+          <p class="text-sm font-semibold" id="pd-placement">—</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p class="text-xs tracking-widest uppercase muted mb-1">Kelas Teori</p>
+          <p class="text-sm font-semibold" id="pd-kelas-teori">—</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p class="text-xs tracking-widest uppercase muted mb-1">Berada di Kelompok</p>
+          <p class="text-sm font-semibold" id="pd-kelompok">—</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p class="text-xs tracking-widest uppercase muted mb-1">Kelas Praktik</p>
+          <p class="text-sm font-semibold" id="pd-kelas-praktik">—</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl p-5 text-sm text-center leading-relaxed" id="pd-banner" style="background:rgba(80,180,120,0.14); color:#4C9A6E; border:1px solid rgba(80,180,120,0.3);"></div>
+    </div>
+  </section>
+
+  <!-- Materi / PR / Ujian (scoped to this program) -->
+  <section class="panel rounded-2xl mb-10 overflow-hidden" id="pd-materi-section">
+    <div class="px-6 pt-6">
+      <p class="font-display italic text-lg gold-text mb-4">Program: <span id="pd-materi-title">—</span></p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6 px-6 pb-6" id="pd-materi-grid">
+
+      <div class="rounded-xl border hairline bg-[--charcoal] p-5">
+        <p class="font-display text-xl mb-1">Materi</p>
+        <p class="text-xs muted mb-4">Pilih materi untuk melihat rincian pembelajaran.</p>
+        <div class="space-y-1 max-h-64 overflow-y-auto pr-1" id="pdMateriList"></div>
+      </div>
+
+      <div class="rounded-xl border hairline bg-[--charcoal] p-5 flex flex-col">
+        <div class="flex gap-2 mb-6">
+          <button id="pd-typetab-pr" onclick="pdSwitchType('pr')" class="type-tab gold-btn flex-1 py-3 rounded-lg text-sm font-bold tracking-wide transition">PR</button>
+          <button id="pd-typetab-ujian" onclick="pdSwitchType('ujian')" class="type-tab ghost-btn flex-1 py-3 rounded-lg text-sm font-semibold transition">Ujian</button>
+        </div>
+        <p class="font-display text-2xl mb-1" id="pdAssignmentTitle">Daftar PR</p>
+        <p class="text-xs muted mb-5" id="pdAssignmentSubtitle">&nbsp;</p>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+          <div class="relative flex-1">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B8903A" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="pdAssignmentSearch" oninput="pdRenderAssignment()" type="text" placeholder="Cari nama PR / ujian" class="w-full bg-[--panel] border hairline rounded-lg pl-9 pr-3 py-2.5 text-sm placeholder:text-[--cream-dim] focus:outline-none focus:border-[--gold-dim]">
+          </div>
+          <input id="pdAssignmentDate" onchange="pdRenderAssignment()" type="date" class="bg-[--panel] border hairline rounded-lg px-3 py-2.5 text-sm text-[--cream-dim] focus:outline-none focus:border-[--gold-dim]">
+          <button onclick="pdResetFilters()" class="px-5 py-2.5 rounded-lg gold-btn text-sm font-bold">Reset</button>
+        </div>
+
+        <div id="pdAssignmentContent" class="flex-1"></div>
+      </div>
+    </div>
+
+    <p class="text-sm muted text-center px-6 pb-8 hidden" id="pd-materi-empty">Materi akan tersedia setelah kelas dimulai.</p>
+  </section>
+
+</div>
+<!-- /programDetailView -->
+
+<!-- ============ PROGRAMKU VIEW (Daftar Program) ============ -->
+<div id="programkuView" class="hidden">
+
+  <p class="font-display text-3xl mb-1">Program Ku</p>
+  <p class="text-sm muted mb-8">Daftar seluruh program yang pernah kamu ikuti di Noora Quran.</p>
+
+  <p class="font-display text-2xl mb-4">Daftar Program</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10" id="programkuGrid"></div>
+
+</div>
+<!-- /programkuView -->
+
+</main>
+
+<!-- Modal: Program Detail -->
+<div id="programModalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this)closeProgramModal()">
+  <div class="modal-box">
+    <div class="flex items-start justify-between px-6 pt-6 pb-4 border-b hairline">
+      <div>
+        <p class="font-display text-2xl" id="programModalTitle">—</p>
+        <p class="text-xs muted mt-1" id="programModalPeriod">—</p>
+      </div>
+      <button onclick="closeProgramModal()" class="w-8 h-8 rounded-full ghost-btn flex items-center justify-center shrink-0" aria-label="Tutup">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="px-6 py-5">
+      <p class="text-sm font-semibold mb-2">Deskripsi Program</p>
+      <p class="text-sm muted leading-relaxed" id="programModalBody"></p>
+    </div>
+  </div>
+</div>
+
+<footer class="border-t hairline py-8">
+  <p class="text-center text-xs muted tracking-wide">Copyright © 2026 <span class="gold-text">Noora Quran</span>. All rights reserved.</p>
+</footer>
+
+<script>
+  /* ============ DATA ============ */
+  const programsData = {
+    mudud: {
+      label: 'Mudud — Angkatan 3, 2026',
+      classes: {
+        teori: [
+          { id:'mt1', title:'Pekan 1 - Pengantar Hukum Mim dan Nun Sakinah',
+            pr:[{name:'PR Pekan 1 - Mim dan Nun Sakinah', date:'2026-01-10', status:'Selesai'}],
+            ujian:[{name:'Kuis Pekan 1 - Mim dan Nun Sakinah', date:'2026-01-12', status:'Belum Dikerjakan'}] },
+          { id:'mt2', title:'Pekan 2 - Mim Sakinah (Ikhfa dan Idgham)',
+            pr:[{name:'PR Pekan 2 - Ikhfa dan Idgham', date:'2026-01-17', status:'Selesai'}],
+            ujian:[{name:'Kuis Pekan 2 - Ikhfa dan Idgham', date:'2026-01-19', status:'Belum Dikerjakan'}] },
+          { id:'mt3', title:'Pekan 3 - Mim Sakinah (Idzhar)',
+            pr:[{name:'PR Pekan 3 - Idzhar Syafawi', date:'2026-01-24', status:'Belum Dikerjakan'}],
+            ujian:[] },
+          { id:'mt4', title:'Ujian Tengah Program (UTP)',
+            pr:[],
+            ujian:[{name:'Ujian Tengah Program (UTP)', date:'2026-01-31', status:'Belum Dikerjakan'}] },
+        ],
+        praktik: [
+          { id:'mp1', title:'Praktik Pekan 1 - Talaqqi Bacaan',
+            pr:[{name:'Setoran Talaqqi Pekan 1', date:'2026-01-11', status:'Selesai'}],
+            ujian:[] },
+          { id:'mp2', title:'Praktik Pekan 2 - Talaqqi Bacaan',
+            pr:[{name:'Setoran Talaqqi Pekan 2', date:'2026-01-18', status:'Belum Dikerjakan'}],
+            ujian:[] },
+        ]
+      }
+    },
+    quranic: {
+      label: 'Quranic Arabic Level 1, 2026',
+      classes: {
+        teori: [
+          { id:'qt1', title:'Pekan 1 - Pengenalan Sharaf Dasar',
+            pr:[{name:'Latihan Sharaf Dasar', date:'2026-02-05', status:'Selesai'}],
+            ujian:[{name:'Kuis Sharaf Dasar', date:'2026-02-07', status:'Belum Dikerjakan'}] },
+          { id:'qt2', title:"Pekan 2 - Nahwu Dasar (Isim dan Fi'il)",
+            pr:[{name:'Latihan Nahwu Dasar', date:'2026-02-12', status:'Belum Dikerjakan'}],
+            ujian:[] },
+        ],
+        praktik: [
+          { id:'qp1', title:'Praktik Pekan 1 - Percakapan Dasar',
+            pr:[{name:'Rekaman Percakapan Pekan 1', date:'2026-02-06', status:'Selesai'}],
+            ujian:[] },
+        ]
+      }
+    }
+  };
+
+  const statusDetail = {
+    mudud: {
+      title:'Mudud — Angkatan 3, 2026',
+      status:'Diterima', statusClass:'status-done',
+      program:'Mudud — Angkatan 3, 2026',
+      gelombang:'Angkatan 3',
+      jadwal:'12 Januari 2026 - 31 Januari 2026',
+      kuota:'137 Peserta',
+      placement:'-',
+      kelasTeori:'Teori (Senin, 11:00 WIB)',
+      kelompok:'-',
+      kelasPraktik:'B08 (Rabu, 12:30 WIB)',
+      bannerType:'success',
+      banner:"✔ Selamat! Anda telah berhasil lolos seleksi! Sekarang, saatnya melangkah ke tahap berikutnya. Pastikan Anda mengikuti kelas teori dan kelas praktik sesuai jadwal di atas. Jangan lewatkan kesempatan untuk belajar dan berkembang!",
+      materiProgramKey:'mudud'
+    },
+    tafkhim: {
+      title:'Tafkhim & Tarqiq — Angkatan 3, 2025',
+      status:'Pemilihan Kelas Praktik', statusClass:'status-pending',
+      program:'Tafkhim & Tarqiq — Angkatan 3, 2025',
+      gelombang:'Angkatan 3',
+      jadwal:'05 Februari 2025 - 26 Februari 2025',
+      kuota:'98 Peserta',
+      placement:'-',
+      kelasTeori:'Menunggu penempatan',
+      kelompok:'-',
+      kelasPraktik:'Belum dipilih',
+      bannerType:'pending',
+      banner:"📋 Anda telah berhasil mendaftar. Silakan pilih kelas praktik sesuai jadwal yang tersedia agar dapat segera mengikuti tahapan selanjutnya.",
+      materiProgramKey:null
+    },
+    tahsin: {
+      title:"Tahsin Al-Qur'an — Angkatan 2, 2026",
+      status:'Diterima', statusClass:'status-done',
+      program:"Tahsin Al-Qur'an — Angkatan 2, 2026",
+      gelombang:'Angkatan 2',
+      jadwal:'02 Maret 2026 - 23 Maret 2026',
+      kuota:'150 Peserta',
+      placement:'-',
+      kelasTeori:'Teori (Selasa, 10:00 WIB)',
+      kelompok:'-',
+      kelasPraktik:'B03 (Kamis, 09:00 WIB)',
+      bannerType:'success',
+      banner:"✔ Selamat! Anda telah berhasil lolos seleksi! Sekarang, saatnya melangkah ke tahap berikutnya. Pastikan Anda mengikuti kelas teori dan kelas praktik sesuai jadwal di atas.",
+      materiProgramKey:null
+    },
+    quranicArabic: {
+      title:'Quranic Arabic Level 1, 2026',
+      status:'Diterima', statusClass:'status-done',
+      program:'Quranic Arabic Level 1, 2026',
+      gelombang:'Angkatan 3',
+      jadwal:'05 Februari 2026 - 26 Februari 2026',
+      kuota:'200 Peserta',
+      placement:'-',
+      kelasTeori:'Teori (Kamis, 13:00 WIB)',
+      kelompok:'-',
+      kelasPraktik:'B05 (Selasa, 10:00 WIB)',
+      bannerType:'success',
+      banner:"✔ Selamat! Anda telah berhasil lolos seleksi! Sekarang, saatnya melangkah ke tahap berikutnya. Pastikan Anda mengikuti kelas teori dan kelas praktik sesuai jadwal di atas.",
+      materiProgramKey:'quranic'
+    },
+    mimnun: {
+      title:'Mim Nun Sakin — Angkatan 3, 2025',
+      status:'Lulus', statusClass:'status-done',
+      program:'Mim Nun Sakin — Angkatan 3, 2025',
+      gelombang:'Angkatan 3',
+      jadwal:'03 Maret 2025 - 24 Maret 2025',
+      kuota:'137 Peserta',
+      placement:'-',
+      kelasTeori:'Selesai',
+      kelompok:'-',
+      kelasPraktik:'Selesai',
+      bannerType:'success',
+      banner:"🎉 Selamat! Anda telah menyelesaikan program ini dengan hasil kelulusan. Sertifikat dapat dilihat pada menu Sertifikat Ku.",
+      materiProgramKey:null
+    },
+    qaidah: {
+      title:'Qaidah Nuraniyah',
+      status:'Lulus', statusClass:'status-done',
+      program:'Qaidah Nuraniyah',
+      gelombang:'Angkatan 4',
+      jadwal:'10 April 2025 - 30 April 2025',
+      kuota:'100 Peserta',
+      placement:'-',
+      kelasTeori:'Selesai',
+      kelompok:'-',
+      kelasPraktik:'Kelas Praktik 1: Selasa, 12:30 WIB · Kelas Praktik 2: B13 (Senin, 08:00 WIB)',
+      bannerType:'success',
+      banner:"🎉 Selamat! Anda telah menyelesaikan program ini dengan hasil kelulusan. Sertifikat dapat dilihat pada menu Sertifikat Ku.",
+      materiProgramKey:null
+    }
+  };
+
+  const programkuList = [
+    { key:'tahsin', title:"Tahsin Al-Qur'an — Angkatan 2, 2026", subtitle:"Tahsin Al-Qur'an", status:'Diterima', statusClass:'status-done', angkatan:'Angkatan 2', kuota:'150 Peserta' },
+    { key:'tafkhim', title:'Tafkhim & Tarqiq — Angkatan 3, 2025', subtitle:'Tafkhim & Tarqiq', status:'Pemilihan Kelas Praktik', statusClass:'status-pending', angkatan:'Angkatan 3', kuota:'137 Peserta' },
+    { key:'quranicArabic', title:'Quranic Arabic Level 1, 2026', subtitle:'Quranic Arabic Level 1', status:'Diterima', statusClass:'status-done', angkatan:'Angkatan 3', kuota:'200 Peserta' },
+    { key:'mudud', title:'Mudud — Angkatan 3, 2026', subtitle:'Mudud', status:'Diterima', statusClass:'status-done', angkatan:'Angkatan 3', kuota:'121 Peserta' },
+    { key:'mimnun', title:'Mim Nun Sakin — Angkatan 3, 2025', subtitle:'Hukum Mim & Nun Sakinah', status:'Lulus', statusClass:'status-done', angkatan:'Angkatan 3', kuota:'137 Peserta' },
+    { key:'qaidah', title:'Qaidah Nuraniyah', subtitle:'Qaidah Nuraniyah', status:'Lulus', statusClass:'status-done', angkatan:'Angkatan 4', kuota:'100 Peserta',
+      note:'Wajib mengikuti kedua kelas praktik sesuai jadwal berikut:',
+      extraLines:['Kelas Praktik 1: Selasa, 12:30 WIB', 'Kelas Praktik 2: B13 (Senin, 08:00 WIB)'] },
+  ];
+
+  const programInfo = {
+    tajwidAdvance: {
+      title:'Tajwid Advance (testing nih)',
+      period:'08 Agustus 2026, 10:25 — 31 Agustus 2026, 10:25',
+      description:'Pendalaman kaidah tajwid tingkat lanjut untuk penyempurnaan bacaan. Program ini membahas hukum-hukum bacaan lanjutan seperti mad far\'i, qalqalah, gharib, serta koreksi makhraj dan sifat huruf secara lebih mendalam, dengan pendampingan langsung dari pengajar melalui sesi talaqqi berkala.'
+    }
+  };
+
+  /* ============ STATE ============ */
+  let activeProgram = 'mudud';
+  let activeClass = 'teori';
+  let activeType = 'pr';
+  let activeMateriId = null;
+
+  /* ============ PROGRAM / CLASS / TYPE SWITCHING ============ */
+  function switchProgram(key){
+    activeProgram = key;
+    document.querySelectorAll('.prog-tab').forEach(btn=>{
+      const isActive = btn.dataset.program === key;
+      btn.classList.toggle('tab-active', isActive);
+      btn.classList.toggle('tab-idle', !isActive);
+    });
+    document.getElementById('activeProgramLabel').textContent = 'Program Aktif — ' + programsData[key].label;
+    activeClass = 'teori';
+    document.getElementById('classtab-teori').classList.add('tab-active');
+    document.getElementById('classtab-teori').classList.remove('muted');
+    document.getElementById('classtab-praktik').classList.remove('tab-active');
+    document.getElementById('classtab-praktik').classList.add('muted');
+    renderMateriList();
+  }
+
+  function switchClass(key){
+    activeClass = key;
+    document.getElementById('classtab-teori').classList.toggle('tab-active', key==='teori');
+    document.getElementById('classtab-teori').classList.toggle('muted', key!=='teori');
+    document.getElementById('classtab-praktik').classList.toggle('tab-active', key==='praktik');
+    document.getElementById('classtab-praktik').classList.toggle('muted', key!=='praktik');
+    renderMateriList();
+  }
+
+  function switchType(type){
+    activeType = type;
+    const prBtn = document.getElementById('typetab-pr');
+    const ujianBtn = document.getElementById('typetab-ujian');
+    prBtn.classList.toggle('gold-btn', type==='pr');
+    prBtn.classList.toggle('ghost-btn', type!=='pr');
+    ujianBtn.classList.toggle('gold-btn', type==='ujian');
+    ujianBtn.classList.toggle('ghost-btn', type!=='ujian');
+    document.getElementById('assignmentTitle').textContent = type==='pr' ? 'Daftar PR' : 'Daftar Ujian';
+    renderAssignment();
+  }
+
+  /* ============ MATERI COMPLETION HELPER ============ */
+  function isMateriCompleted(item){
+    const all = [...(item.pr||[]), ...(item.ujian||[])];
+    if(all.length === 0) return false;
+    return all.every(a => a.status === 'Selesai');
+  }
+
+  /* ============ MATERI LIST (dashboard utama — sembunyikan yang sudah selesai) ============ */
+  function renderMateriList(){
+    const fullList = programsData[activeProgram].classes[activeClass];
+    const list = fullList.filter(item => !isMateriCompleted(item));
+    const container = document.getElementById('materiList');
+    container.innerHTML = '';
+    list.forEach((item, idx)=>{
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'materi-item';
+      btn.textContent = item.title;
+      btn.onclick = ()=> selectMateri(item.id);
+      container.appendChild(btn);
+      if(idx < list.length-1){
+        const hr = document.createElement('div');
+        hr.className = 'hairline';
+        hr.style.borderTopWidth = '1px';
+        hr.style.margin = '2px 0';
+        container.appendChild(hr);
+      }
+    });
+    if(list.length){
+      selectMateri(list[0].id);
+    } else {
+      activeMateriId = null;
+      document.getElementById('assignmentSubtitle').textContent = fullList.length
+        ? 'Semua materi pada kelas ini sudah selesai. Lihat riwayatnya di Detail Program.'
+        : 'Tidak ada materi pada kelas ini.';
+      document.getElementById('assignmentContent').innerHTML = '';
+    }
+  }
+
+  function selectMateri(id){
+    activeMateriId = id;
+    document.querySelectorAll('.materi-item').forEach(btn=>{
+      btn.classList.toggle('materi-active', btn.textContent === getMateriById(id)?.title);
+    });
+    const materi = getMateriById(id);
+    document.getElementById('assignmentSubtitle').textContent = materi ? materi.title : '\u00A0';
+    renderAssignment();
+  }
+
+  function getMateriById(id){
+    const list = programsData[activeProgram].classes[activeClass];
+    return list.find(m => m.id === id);
+  }
+
+  /* ============ ASSIGNMENT (PR / UJIAN) LIST ============ */
+  function renderAssignment(){
+    const container = document.getElementById('assignmentContent');
+    const materi = getMateriById(activeMateriId);
+    if(!materi){ container.innerHTML=''; return; }
+
+    let items = materi[activeType] || [];
+
+    const q = (document.getElementById('assignmentSearch').value || '').toLowerCase().trim();
+    const d = document.getElementById('assignmentDate').value;
+    if(q){ items = items.filter(it => it.name.toLowerCase().includes(q)); }
+    if(d){ items = items.filter(it => it.date === d); }
+
+    if(!items.length){
+      container.innerHTML = `<div class="text-center py-10">
+          <p class="text-sm muted">Belum ada ${activeType==='pr' ? 'PR' : 'ujian'} pada materi ini.</p>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = items.map(it => `
+      <div class="assign-row">
+        <div>
+          <p class="text-sm font-semibold">${it.name}</p>
+          <p class="text-xs muted mt-0.5">${formatDate(it.date)}</p>
+        </div>
+        <span class="status-pill ${it.status==='Selesai' ? 'status-done' : 'status-pending'}">${it.status}</span>
+      </div>
+    `).join('');
+  }
+
+  function resetAssignmentFilters(){
+    document.getElementById('assignmentSearch').value = '';
+    document.getElementById('assignmentDate').value = '';
+    renderAssignment();
+  }
+
+  function formatDate(iso){
+    const d = new Date(iso + 'T00:00:00');
+    return d.toLocaleDateString('id-ID', { day:'2-digit', month:'long', year:'numeric' });
+  }
+
+  /* ============ PROGRAM DETAIL (full page) ============ */
+  let pdActiveType = 'pr';
+  let pdActiveMateriId = null;
+  let pdActiveProgramKey = null;
+  let currentView = 'dashboard';
+  let previousView = 'dashboard';
+
+  function hideAllViews(){
+    document.getElementById('dashboardView').classList.add('hidden');
+    document.getElementById('programDetailView').classList.add('hidden');
+    document.getElementById('programkuView').classList.add('hidden');
+  }
+
+  function setNavActive(which){
+    const homeLinks = [document.getElementById('navtab-home'), document.getElementById('navtab-home-m')];
+    const progLinks = [document.getElementById('navtab-programku'), document.getElementById('navtab-programku-m')];
+    homeLinks.forEach(el=>{ if(el){ el.classList.toggle('tab-active', which==='home'); el.classList.toggle('tab-idle', which!=='home'); } });
+    progLinks.forEach(el=>{ if(el){ el.classList.toggle('tab-active', which==='programku'); el.classList.toggle('tab-idle', which!=='programku'); } });
+  }
+
+  function goToView(view){
+    hideAllViews();
+    if(view === 'programku'){
+      document.getElementById('programkuView').classList.remove('hidden');
+      renderProgramkuGrid();
+      setNavActive('programku');
+    } else {
+      document.getElementById('dashboardView').classList.remove('hidden');
+      setNavActive('home');
+      view = 'dashboard';
+    }
+    currentView = view;
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  /* ============ PROGRAMKU (Daftar Program) ============ */
+  function renderProgramkuGrid(){
+    const container = document.getElementById('programkuGrid');
+    container.innerHTML = programkuList.map(p => `
+      <div class="panel rounded-2xl p-6 card-hover">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
+          <p class="font-display text-xl">${p.title}</p>
+          <span class="status-pill-lg ${p.statusClass} shrink-0">${p.status}</span>
+        </div>
+        <p class="text-xs muted mb-4">${p.subtitle}</p>
+        <div class="hairline" style="border-top-width:1px;"></div>
+        <div class="text-sm py-4 space-y-1.5">
+          <p><span class="muted">Angkatan</span> <span class="ml-1">: ${p.angkatan}</span></p>
+          <p><span class="muted">Kuota</span> <span class="ml-1">: ${p.kuota}</span></p>
+          ${p.note ? `<p class="text-xs mt-2" style="color:#B24444;">${p.note}</p>
+            ${p.extraLines.map(l => `<p class="text-sm ml-0">${l}</p>`).join('')}` : ''}
+        </div>
+        <div class="hairline mb-4" style="border-top-width:1px;"></div>
+        <button onclick="openProgramDetail('${p.key}')" class="btn-detail">Detail Status Program</button>
+      </div>
+    `).join('');
+  }
+
+  function openProgramDetail(key){
+    const data = statusDetail[key];
+    if(!data) return;
+
+    document.getElementById('pd-title').textContent = data.title;
+    document.getElementById('pd-program').textContent = data.program;
+    document.getElementById('pd-gelombang').textContent = data.gelombang;
+    document.getElementById('pd-jadwal').textContent = data.jadwal;
+    document.getElementById('pd-kuota').textContent = data.kuota;
+    document.getElementById('pd-placement').textContent = data.placement;
+    document.getElementById('pd-kelas-teori').textContent = data.kelasTeori;
+    document.getElementById('pd-kelompok').textContent = data.kelompok;
+    document.getElementById('pd-kelas-praktik').textContent = data.kelasPraktik;
+
+    [document.getElementById('pd-status-badge'), document.getElementById('pd-status-badge-2')].forEach(el=>{
+      el.textContent = data.status;
+      el.className = 'status-pill ' + data.statusClass;
+    });
+
+    const bannerEl = document.getElementById('pd-banner');
+    bannerEl.textContent = data.banner;
+    if(data.bannerType === 'success'){
+      bannerEl.style.background = 'rgba(80,180,120,0.14)';
+      bannerEl.style.color = '#4C9A6E';
+      bannerEl.style.borderColor = 'rgba(80,180,120,0.3)';
+    } else {
+      bannerEl.style.background = 'rgba(201,162,75,0.14)';
+      bannerEl.style.color = '#9C7A2E';
+      bannerEl.style.borderColor = 'rgba(201,162,75,0.3)';
+    }
+
+    // reset collapse state
+    document.getElementById('pd-collapsible').classList.remove('hidden');
+    document.getElementById('pd-collapse-icon').style.transform = 'rotate(0deg)';
+
+    // materi section
+    pdActiveProgramKey = data.materiProgramKey;
+    document.getElementById('pd-materi-title').textContent = data.program;
+    if(pdActiveProgramKey && programsData[pdActiveProgramKey]){
+      document.getElementById('pd-materi-grid').classList.remove('hidden');
+      document.getElementById('pd-materi-empty').classList.add('hidden');
+      pdActiveType = 'pr';
+      document.getElementById('pd-typetab-pr').classList.add('gold-btn');
+      document.getElementById('pd-typetab-pr').classList.remove('ghost-btn');
+      document.getElementById('pd-typetab-ujian').classList.add('ghost-btn');
+      document.getElementById('pd-typetab-ujian').classList.remove('gold-btn');
+      document.getElementById('pdAssignmentTitle').textContent = 'Daftar PR';
+      pdRenderMateriList();
+    } else {
+      document.getElementById('pd-materi-grid').classList.add('hidden');
+      document.getElementById('pd-materi-empty').classList.remove('hidden');
+    }
+
+    previousView = currentView;
+    hideAllViews();
+    document.getElementById('programDetailView').classList.remove('hidden');
+    currentView = 'detail';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function closeProgramDetail(){
+    goToView(previousView);
+  }
+
+  function toggleDetailCollapse(){
+    const body = document.getElementById('pd-collapsible');
+    const icon = document.getElementById('pd-collapse-icon');
+    const collapsed = body.classList.toggle('hidden');
+    icon.style.transform = collapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+
+  function pdRenderMateriList(){
+    const list = programsData[pdActiveProgramKey].classes.teori.concat(programsData[pdActiveProgramKey].classes.praktik);
+    const container = document.getElementById('pdMateriList');
+    container.innerHTML = '';
+    list.forEach((item, idx)=>{
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'materi-item';
+      btn.textContent = item.title;
+      btn.onclick = ()=> pdSelectMateri(item.id);
+      container.appendChild(btn);
+      if(idx < list.length-1){
+        const hr = document.createElement('div');
+        hr.className = 'hairline';
+        hr.style.borderTopWidth = '1px';
+        hr.style.margin = '2px 0';
+        container.appendChild(hr);
+      }
+    });
+    if(list.length){ pdSelectMateri(list[0].id); }
+  }
+
+  function pdGetMateriById(id){
+    const list = programsData[pdActiveProgramKey].classes.teori.concat(programsData[pdActiveProgramKey].classes.praktik);
+    return list.find(m => m.id === id);
+  }
+
+  function pdSelectMateri(id){
+    pdActiveMateriId = id;
+    const materi = pdGetMateriById(id);
+    document.querySelectorAll('#pdMateriList .materi-item').forEach(btn=>{
+      btn.classList.toggle('materi-active', btn.textContent === materi?.title);
+    });
+    document.getElementById('pdAssignmentSubtitle').textContent = materi ? materi.title : '\u00A0';
+    pdRenderAssignment();
+  }
+
+  function pdSwitchType(type){
+    pdActiveType = type;
+    const prBtn = document.getElementById('pd-typetab-pr');
+    const ujianBtn = document.getElementById('pd-typetab-ujian');
+    prBtn.classList.toggle('gold-btn', type==='pr');
+    prBtn.classList.toggle('ghost-btn', type!=='pr');
+    ujianBtn.classList.toggle('gold-btn', type==='ujian');
+    ujianBtn.classList.toggle('ghost-btn', type!=='ujian');
+    document.getElementById('pdAssignmentTitle').textContent = type==='pr' ? 'Daftar PR' : 'Daftar Ujian';
+    pdRenderAssignment();
+  }
+
+  function pdRenderAssignment(){
+    const container = document.getElementById('pdAssignmentContent');
+    const materi = pdGetMateriById(pdActiveMateriId);
+    if(!materi){ container.innerHTML=''; return; }
+
+    let items = materi[pdActiveType] || [];
+    const q = (document.getElementById('pdAssignmentSearch').value || '').toLowerCase().trim();
+    const d = document.getElementById('pdAssignmentDate').value;
+    if(q){ items = items.filter(it => it.name.toLowerCase().includes(q)); }
+    if(d){ items = items.filter(it => it.date === d); }
+
+    if(!items.length){
+      container.innerHTML = `<div class="text-center py-10">
+          <p class="text-sm muted">Belum ada ${pdActiveType==='pr' ? 'PR' : 'ujian'} pada materi ini.</p>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = items.map(it => `
+      <div class="assign-row">
+        <div>
+          <p class="text-sm font-semibold">${it.name}</p>
+          <p class="text-xs muted mt-0.5">${formatDate(it.date)}</p>
+        </div>
+        <span class="status-pill ${it.status==='Selesai' ? 'status-done' : 'status-pending'}">${it.status}</span>
+      </div>
+    `).join('');
+  }
+
+  function pdResetFilters(){
+    document.getElementById('pdAssignmentSearch').value = '';
+    document.getElementById('pdAssignmentDate').value = '';
+    pdRenderAssignment();
+  }
+
+  /* ============ MODAL: PROGRAM DETAIL (Lihat Selengkapnya) ============ */
+  function openProgramModal(key){
+    const data = programInfo[key];
+    if(!data) return;
+    document.getElementById('programModalTitle').textContent = data.title;
+    document.getElementById('programModalPeriod').textContent = data.period;
+    document.getElementById('programModalBody').textContent = data.description;
+    document.getElementById('programModalBackdrop').classList.remove('hidden');
+  }
+  function closeProgramModal(){
+    document.getElementById('programModalBackdrop').classList.add('hidden');
+  }
+
+  /* ============ INIT ============ */
+  document.addEventListener('DOMContentLoaded', function(){
+    renderMateriList();
+  });
+</script>
+
+</body>
+</html>
