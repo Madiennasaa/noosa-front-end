@@ -1,0 +1,710 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noora · Quran — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/index.css">
+
+</head>
+
+<body class="min-h-screen">
+
+  <!-- Top Nav -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b hairline" style="background:rgba(246,244,239,0.85);">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-[68px]">
+      <div class="flex items-center gap-3">
+        <button id="menuToggle" onclick="toggleMobileNav()"
+          class="md:hidden w-9 h-9 rounded-full ghost-btn flex items-center justify-center shrink-0"
+          aria-label="Buka menu">
+          <svg id="menuIconOpen" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" class="hidden">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <img src="./assets/images/noora-logo.png" alt="Noora Quran"
+          class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-[--hair]">
+        <div>
+          <p class="font-display text-2xl leading-none tracking-wide text-[--cream]">Noora <span
+              class="gold-text">Quran</span></p>
+          <p class="text-[10px] tracking-[0.25em] muted uppercase mt-0.5">Learning Portal</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="./index.html" id="navtab-home"
+          class="flex items-center gap-2 px-4 py-2 rounded-full tab-active text-sm font-medium">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 11.5 12 4l9 7.5" />
+            <path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" />
+          </svg>
+          Home
+        </a>
+        <a href="./pages/my-programs.html" id="navtab-programku"
+          class="flex items-center gap-2 px-4 py-2 rounded-full tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5V12l3 2" />
+          </svg>
+          Programku
+        </a>
+        <a href="./pages/my-certificates.html"
+          class="flex items-center gap-2 px-4 py-2 rounded-full tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M8 3h6l4 4v14H8z" />
+            <circle cx="15" cy="17" r="3.2" />
+          </svg>
+          Sertifikat ku
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <button id="profileToggle" onclick="document.getElementById('profileMenu').classList.toggle('hidden')"
+            class="w-9 h-9 rounded-full bg-gradient-to-br from-[--gold-soft] to-[--gold-dim] flex items-center justify-center text-[11px] font-bold text-[#1A1508]">ID</button>
+
+          <div id="profileMenu"
+            class="hidden absolute right-0 top-12 w-56 rounded-xl border hairline bg-white shadow-xl overflow-hidden z-40"
+            style="box-shadow:0 16px 40px -12px rgba(35,31,23,0.18);">
+            <div class="px-4 py-3 border-b hairline">
+              <p class="text-sm font-semibold">Irma Damayanti</p>
+              <p class="text-[11px] muted truncate">777irmadamayanti@gmail.com</p>
+            </div>
+            <a href="./pages/profile.html"
+              class="flex items-center gap-2.5 px-4 py-3 text-sm hover:bg-[--panel-2] transition">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B8903A" stroke-width="1.8">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" />
+              </svg>
+              Profil Saya
+            </a>
+            <button class="w-full flex items-center gap-2.5 px-4 py-3 text-sm hover:bg-[--panel-2] transition text-left"
+              style="color:#B24444;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B24444" stroke-width="1.8">
+                <path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />
+                <path d="M16 17l5-5-5-5" />
+                <path d="M21 12H9" />
+              </svg>
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Mobile nav dropdown -->
+    <nav id="mobileNav" class="hidden md:hidden border-t hairline px-4 py-3 space-y-1"
+      style="background:rgba(246,244,239,0.98);">
+      <a href="./index.html" id="navtab-home-m"
+        class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-active text-sm font-medium">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 11.5 12 4l9 7.5" />
+          <path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" />
+        </svg>
+        Home
+      </a>
+      <a href="./pages/my-programs.html" id="navtab-programku-m"
+        class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5V12l3 2" />
+        </svg>
+        Programku
+      </a>
+      <a href="./pages/my-certificates.html"
+        class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M8 3h6l4 4v14H8z" />
+          <circle cx="15" cy="17" r="3.2" />
+        </svg>
+        Sertifikat ku
+      </a>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-10">
+
+    <div id="dashboardView">
+
+      <!-- Greeting hero -->
+      <section class="relative overflow-hidden panel rounded-2xl px-8 py-7 mb-8 card-hover">
+        <p class="text-xs tracking-[0.3em] uppercase muted mb-2">Assalamu'alaikum</p>
+        <h1 class="font-display text-4xl md:text-[2.6rem] leading-tight">
+          Selamat datang kembali, <span class="gold-text italic">Irma Damayanti</span>
+        </h1>
+        <p class="muted mt-2 max-w-xl text-sm">Lanjutkan perjalanan tilawahmu hari ini — satu ayat, satu langkah lebih
+          dekat.</p>
+      </section>
+
+      <!-- Program tabs + panel -->
+      <section class="panel rounded-2xl mb-8 overflow-hidden">
+        <div class="flex flex-wrap items-center gap-2 px-6 pt-6">
+          <button id="progtab-mudud" data-program="mudud" onclick="switchProgram('mudud')"
+            class="prog-tab tab-active px-5 py-2.5 rounded-full text-sm font-semibold transition">Mudud — Angkatan 3,
+            2026</button>
+          <button id="progtab-quranic" data-program="quranic" onclick="switchProgram('quranic')"
+            class="prog-tab tab-idle px-5 py-2.5 rounded-full text-sm font-medium hover:text-[--gold-soft] transition">Quranic
+            Arabic Level 1, 2026</button>
+        </div>
+
+        <div class="px-6 pt-6">
+          <p class="font-display italic text-lg gold-text mb-4" id="activeProgramLabel">Program Aktif — Mudud — Angkatan
+            3, 2026</p>
+        </div>
+
+        <!-- Top Horizontal Materi Grid w/ Pagination -->
+        <div class="px-6 mb-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span class="text-xs font-bold uppercase tracking-wider gold-text">Modul Materi Pembelajaran</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <!-- Class switch -->
+              <div class="inline-flex rounded-full border hairline p-1 text-xs font-semibold bg-[--charcoal]">
+                <button id="classtab-teori" data-class="teori" onclick="switchClass('teori')"
+                  class="class-tab tab-active px-3.5 py-1 rounded-full transition">Kelas Teori</button>
+                <button id="classtab-praktik" data-class="praktik" onclick="switchClass('praktik')"
+                  class="class-tab muted px-3.5 py-1 rounded-full transition">Kelas Praktik</button>
+              </div>
+              <!-- Page controls -->
+              <div class="flex items-center gap-1" id="materiPaginationControls">
+                <button id="materiPrevBtn" onclick="changeMateriPage(-1)"
+                  class="w-7 h-7 rounded-lg ghost-btn flex items-center justify-center text-xs disabled:opacity-30 disabled:cursor-not-allowed">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <span class="text-[11px] font-semibold text-[--cream-dim] px-1" id="materiPageIndicator">1 / 1</span>
+                <button id="materiNextBtn" onclick="changeMateriPage(1)"
+                  class="w-7 h-7 rounded-lg ghost-btn flex items-center justify-center text-xs disabled:opacity-30 disabled:cursor-not-allowed">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paged Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5" id="materiList"></div>
+        </div>
+
+        <!-- Full Width Assignment Panel Below -->
+        <div class="px-6 pb-6">
+          <div class="rounded-xl border hairline bg-[--charcoal] overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b hairline"
+              style="background:linear-gradient(180deg, rgba(201,162,75,0.08), transparent);">
+              <div class="flex items-center gap-2.5">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <p class="text-sm font-bold text-[--cream]" id="assignmentTitle">Daftar PR</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button id="typetab-pr" data-type="pr" onclick="switchType('pr')"
+                  class="type-tab gold-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wide transition">PR</button>
+                <button id="typetab-ujian" data-type="ujian" onclick="switchType('ujian')"
+                  class="type-tab ghost-btn px-4 py-1.5 rounded-full text-xs font-semibold transition">Ujian</button>
+              </div>
+            </div>
+
+            <div class="p-5 flex flex-col flex-1">
+              <p class="text-xs muted mb-4 font-medium" id="assignmentSubtitle">&nbsp;</p>
+
+              <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                <div class="relative flex-1">
+                  <svg class="absolute left-3 top-1/2 -translate-y-1/2" width="14" height="14" viewBox="0 0 24 24"
+                    fill="none" stroke="#B8903A" stroke-width="2">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input id="assignmentSearch" oninput="renderAssignment()" type="text" placeholder="Cari PR / ujian..."
+                    class="w-full bg-[--panel] border hairline rounded-lg pl-9 pr-3 py-2 text-sm placeholder:text-[--cream-dim] focus:outline-none focus:border-[--gold-dim]">
+                </div>
+                <input id="assignmentDate" onchange="renderAssignment()" type="date"
+                  class="bg-[--panel] border hairline rounded-lg px-3 py-2 text-sm text-[--cream-dim] focus:outline-none focus:border-[--gold-dim]">
+                <button onclick="resetAssignmentFilters()"
+                  class="px-4 py-2 rounded-lg gold-btn text-xs font-bold">Reset</button>
+              </div>
+
+              <div id="assignmentContent" class="flex-1"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider-star my-10">
+        <div class="line"></div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#B8903A">
+          <path d="M12 2L14 9L21 9L15.5 13.5L17.5 21L12 16.5L6.5 21L8.5 13.5L3 9L10 9L12 2Z" />
+        </svg>
+        <div class="line"></div>
+      </div>
+
+      <!-- Stats -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div class="panel rounded-2xl p-6 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs tracking-widest uppercase muted mb-1">Total Program</p>
+              <p class="text-[11px] muted mb-4">Program yang kamu ikuti</p>
+            </div>
+            <div class="star-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9C7A2E"
+                stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <path d="M3 9h18M8 3v3M16 3v3" />
+              </svg></div>
+          </div>
+          <p class="font-display text-5xl gold-text">6 <span class="text-xl muted font-sans">Program</span></p>
+        </div>
+
+        <div class="panel rounded-2xl p-6 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs tracking-widest uppercase muted mb-1">Terdaftar Program</p>
+              <p class="text-[11px] muted mb-4">Dalam proses seleksi / selesai</p>
+            </div>
+            <div class="star-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9C7A2E"
+                stroke-width="1.8">
+                <path d="m20 6-11 11-5-5" />
+              </svg></div>
+          </div>
+          <p class="font-display text-5xl gold-text">6 <span class="text-xl muted font-sans">Program</span></p>
+        </div>
+
+        <div class="panel rounded-2xl p-6 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs tracking-widest uppercase muted mb-1">Tidak Lolos Program</p>
+              <p class="text-[11px] muted mb-4">Pendaftaran gagal / ditolak</p>
+            </div>
+            <div class="star-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9C7A2E"
+                stroke-width="1.8">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg></div>
+          </div>
+          <p class="font-display text-5xl gold-text">0 <span class="text-xl muted font-sans">Program</span></p>
+        </div>
+      </section>
+
+      <!-- Status pendaftaran -->
+      <section class="panel rounded-2xl p-7 mb-10">
+        <p class="font-display text-2xl mb-1">Status Pendaftaranmu</p>
+        <p class="text-xs muted mb-6">Lihat status pendaftaran kamu di sini.</p>
+
+        <div class="space-y-5">
+          <div class="relative pl-6 border-l hairline">
+            <span class="absolute -left-[5px] top-1 w-[9px] h-[9px] rounded-full bg-[--gold]"></span>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <p class="font-semibold text-sm">Mudud — Angkatan 3, 2026</p>
+              <span class="text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full"
+                style="background:rgba(80,180,120,0.15); color:#7FD9A0; border:1px solid rgba(80,180,120,0.3);">Diterima</span>
+            </div>
+            <span class="inline-block text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full mb-2"
+              style="background:rgba(201,162,75,0.15); color:#9C7A2E; border:1px solid rgba(201,162,75,0.3);">Pengumuman</span>
+            <p class="text-sm muted leading-relaxed mb-2">Selamat! Anda berhasil lolos seleksi. Silakan ikuti kelas
+              wajib dan kelas praktik sesuai jadwal yang telah ditentukan — <span
+                class="text-[--cream] font-semibold">Senin, 2026, 11:00 WIB.</span></p>
+            <button onclick="openProgramDetail('mudud')"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold gold-text hover:gap-2.5 transition-all">
+              Lihat Detail
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="relative pl-6 border-l hairline">
+            <span class="absolute -left-[5px] top-1 w-[9px] h-[9px] rounded-full bg-[--gold-dim]"></span>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <p class="font-semibold text-sm">Tafkhim &amp; Tarqiq — Angkatan 3, 2025</p>
+              <span class="text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full"
+                style="background:rgba(201,162,75,0.15); color:#9C7A2E; border:1px solid rgba(201,162,75,0.3);">Pemilihan
+                Kelas Praktik</span>
+            </div>
+            <span class="inline-block text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full mb-2"
+              style="background:rgba(201,162,75,0.15); color:#9C7A2E; border:1px solid rgba(201,162,75,0.3);">Pengumuman</span>
+            <p class="text-sm muted leading-relaxed mb-2">Selamat! Anda telah berhasil mendaftar pada program di Noora
+              Quran. Silakan ikuti tahapan selanjutnya.</p>
+            <button onclick="openProgramDetail('tafkhim')"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold gold-text hover:gap-2.5 transition-all">
+              Lihat Detail
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Program tersedia -->
+      <section class="mb-10">
+        <div class="flex items-baseline justify-between mb-4">
+          <div>
+            <p class="font-display text-2xl">Program yang Tersedia</p>
+            <p class="text-xs muted">Berikut program yang bisa kamu ikuti selanjutnya.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="panel rounded-2xl p-6 card-hover">
+            <p class="font-display text-xl mb-1">Tajwid Advance <span class="muted text-sm font-sans">(testing
+                nih)</span></p>
+            <p class="text-xs muted mb-4">08 Agustus 2026, 10:25 — 31 Agustus 2026, 10:25</p>
+            <p class="text-sm font-semibold mb-1">Deskripsi Program</p>
+            <p class="text-sm muted mb-5 leading-relaxed">Pendalaman kaidah tajwid tingkat lanjut untuk penyempurnaan
+              bacaan.</p>
+            <button onclick="openProgramModal('tajwidAdvance')"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold gold-text hover:gap-2.5 transition-all">
+              Lihat Selengkapnya
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider-star my-10">
+        <div class="line"></div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#B8903A">
+          <path d="M12 2L14 9L21 9L15.5 13.5L17.5 21L12 16.5L6.5 21L8.5 13.5L3 9L10 9L12 2Z" />
+        </svg>
+        <div class="line"></div>
+      </div>
+
+      <!-- FAQ -->
+      <section class="panel rounded-2xl p-7 mb-16">
+        <p class="font-display text-2xl mb-1">Pertanyaan Umum</p>
+        <p class="text-xs muted mb-6">Seputar aplikasi Noora Quran.</p>
+
+        <div class="space-y-3">
+          <details class="group rounded-xl border hairline bg-[--charcoal] px-5 py-4 open:border-[--gold-dim]">
+            <summary class="flex items-center justify-between cursor-pointer text-sm font-semibold list-none">
+              Apa itu Noora — Quran?
+              <svg class="w-4 h-4 muted group-open:rotate-45 transition-transform" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <p class="text-sm muted mt-3 leading-relaxed">Noora Quran adalah platform pembelajaran Al-Qur'an daring yang
+              menghubungkan peserta dengan program tahsin, tajwid, dan bahasa Arab Al-Qur'an secara terstruktur.</p>
+          </details>
+
+          <details class="group rounded-xl border hairline bg-[--charcoal] px-5 py-4 open:border-[--gold-dim]">
+            <summary class="flex items-center justify-between cursor-pointer text-sm font-semibold list-none">
+              Bagaimana cara mendaftar di Noora — Quran?
+              <svg class="w-4 h-4 muted group-open:rotate-45 transition-transform" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <p class="text-sm muted mt-3 leading-relaxed">Pilih program pada halaman "Program yang Tersedia", lengkapi
+              formulir pendaftaran, lalu tunggu pengumuman hasil seleksi pada bagian Status Pendaftaranmu.</p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+    <!-- /dashboardView -->
+
+    <!-- ============ PROGRAM DETAIL VIEW (full page) ============ -->
+    <!-- ============ PROGRAM DETAIL VIEW (full page) ============ -->
+    <div id="programDetailView" class="hidden">
+
+      <!-- Top Action Bar -->
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <button onclick="closeProgramDetail()" class="btn-kembali">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Kembali</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleDetailCollapse()" id="pd-collapse-btn"
+            class="w-9 h-9 rounded-full ghost-btn flex items-center justify-center shrink-0" aria-label="Ciutkan">
+            <svg id="pd-collapse-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M18 15l-6-6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Header Card -->
+      <section class="panel rounded-3xl p-6 sm:p-8 mb-8 relative overflow-hidden shadow-sm">
+        <div class="mb-2">
+          <div class="flex items-center gap-3 mb-2">
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[--gold-soft]/10 text-[--gold-soft] border border-[--gold-dim]/30"
+              id="pd-pengumuman-tag">Pengumuman</span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[--cream]" id="pd-title">—</h1>
+        </div>
+
+        <div id="pd-collapsible" class="my-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+            <!-- Left Column (8 cols): Categorized Info Rows -->
+            <div class="lg:col-span-8 space-y-3.5">
+
+              <!-- Card 1: Identitas -->
+              <div class="p-4 rounded-2xl bg-[--charcoal]/80 border hairline hover:border-[--gold-dim]/40 transition">
+                <p class="text-[10px] font-bold uppercase tracking-widest gold-text mb-2">01. Identitas Program</p>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <div
+                      class="w-8 h-8 rounded-xl bg-[--gold-soft]/10 flex items-center justify-center text-[--gold-soft] shrink-0">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                      </svg>
+                    </div>
+                    <p class="text-sm font-bold text-[--cream]" id="pd-program">—</p>
+                  </div>
+                  <div class="text-xs">
+                    <span class="muted">Gelombang: </span>
+                    <span
+                      class="font-bold text-[--gold-soft] bg-[--gold-soft]/10 px-2.5 py-1 rounded-full border border-[--gold-dim]/20"
+                      id="pd-gelombang">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Jadwal & Kapasitas -->
+              <div class="p-4 rounded-2xl bg-[--charcoal]/80 border hairline hover:border-[--gold-dim]/40 transition">
+                <p class="text-[10px] font-bold uppercase tracking-widest gold-text mb-2">02. Jadwal & Kapasitas</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div class="bg-[--panel] p-2.5 rounded-xl border hairline">
+                    <p class="muted text-[10px] uppercase font-semibold">Jadwal</p>
+                    <p class="font-bold text-[--cream] mt-0.5" id="pd-jadwal">—</p>
+                  </div>
+                  <div class="bg-[--panel] p-2.5 rounded-xl border hairline">
+                    <p class="muted text-[10px] uppercase font-semibold">Placement</p>
+                    <p class="font-bold text-[--cream] mt-0.5" id="pd-placement">—</p>
+                  </div>
+                  <div class="bg-[--panel] p-2.5 rounded-xl border hairline">
+                    <p class="muted text-[10px] uppercase font-semibold">Kuota</p>
+                    <p class="font-bold text-[--gold-soft] mt-0.5" id="pd-kuota">—</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3: Kelompok & Kelas -->
+              <div class="p-4 rounded-2xl bg-[--charcoal]/80 border hairline hover:border-[--gold-dim]/40 transition">
+                <p class="text-[10px] font-bold uppercase tracking-widest gold-text mb-2">03. Pembagian Kelompok & Kelas
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="muted">Kelompok: </span>
+                    <span class="font-bold text-[--cream]" id="pd-kelompok">—</span>
+                  </div>
+                  <div class="flex gap-2 text-xs">
+                    <span class="px-3 py-1 rounded-lg bg-[--panel] border hairline font-medium"
+                      id="pd-kelas-teori">Teori: —</span>
+                    <span class="px-3 py-1 rounded-lg bg-[--panel] border hairline font-medium"
+                      id="pd-kelas-praktik">Praktik: —</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Column (4 cols): Status Highlight & Banner -->
+            <div class="lg:col-span-4 flex flex-col gap-4">
+              <div
+                class="p-5 rounded-2xl bg-[--charcoal]/80 border hairline flex flex-col items-center justify-center text-center">
+                <span class="text-[11px] font-bold uppercase tracking-wider muted mb-2">Status Seleksi Anda</span>
+                <span class="status-pill text-sm py-1.5 px-4" id="pd-status-badge-2">—</span>
+              </div>
+              <div
+                class="flex-1 rounded-2xl p-5 text-sm text-center font-medium leading-relaxed shadow-inner flex items-center justify-center min-h-[100px]"
+                id="pd-banner"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Scoped Materi & Tasks Section -->
+      <section class="panel rounded-3xl mb-10 overflow-hidden shadow-sm" id="pd-materi-section">
+        <div
+          class="flex items-center justify-between px-6 py-5 border-b hairline bg-gradient-to-r from-[--gold-dim]/10 to-transparent">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-2xl bg-[--gold-soft]/15 border border-[--gold-dim]/30 flex items-center justify-center text-[--gold-soft]">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider font-semibold muted">Materi Program</p>
+              <p class="font-display text-lg font-bold text-[--cream]" id="pd-materi-title">—</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modul Top Grid -->
+        <div class="px-6 pt-6 pb-3" id="pd-materi-top-grid">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider gold-text flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[--gold-soft]"></span>
+              Daftar Modul Program
+            </span>
+            <div class="flex items-center gap-1.5 bg-[--charcoal] px-2 py-1 rounded-xl border hairline"
+              id="pdMateriPaginationControls">
+              <button id="pdMateriPrevBtn" onclick="pdChangeMateriPage(-1)"
+                class="w-7 h-7 rounded-lg ghost-btn flex items-center justify-center text-xs disabled:opacity-30 disabled:cursor-not-allowed">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <span class="text-[11px] font-semibold text-[--cream-dim] px-2" id="pdMateriPageIndicator">1 / 1</span>
+              <button id="pdMateriNextBtn" onclick="pdChangeMateriPage(1)"
+                class="w-7 h-7 rounded-lg ghost-btn flex items-center justify-center text-xs disabled:opacity-30 disabled:cursor-not-allowed">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3" id="pdMateriList"></div>
+        </div>
+
+        <!-- PR / Ujian Assignment Section -->
+        <div class="px-6 pb-6 pt-3" id="pd-materi-grid">
+          <div class="rounded-2xl border hairline bg-[--charcoal]/80 overflow-hidden flex flex-col">
+            <div
+              class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b hairline bg-gradient-to-b from-[--gold-soft]/5 to-transparent">
+              <div class="flex items-center gap-2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <p class="text-sm font-bold text-[--cream]" id="pdAssignmentTitle">Daftar PR</p>
+              </div>
+              <div class="flex gap-2">
+                <button id="pd-typetab-pr" onclick="pdSwitchType('pr')"
+                  class="type-tab gold-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wide transition">PR</button>
+                <button id="pd-typetab-ujian" onclick="pdSwitchType('ujian')"
+                  class="type-tab ghost-btn px-4 py-1.5 rounded-full text-xs font-semibold transition">Ujian</button>
+              </div>
+            </div>
+
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-xs muted mb-4 font-medium" id="pdAssignmentSubtitle">&nbsp;</p>
+
+              <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                <div class="relative flex-1">
+                  <svg class="absolute left-3.5 top-1/2 -translate-y-1/2" width="14" height="14" viewBox="0 0 24 24"
+                    fill="none" stroke="#B8903A" stroke-width="2">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input id="pdAssignmentSearch" oninput="pdRenderAssignment()" type="text"
+                    placeholder="Cari PR / ujian..."
+                    class="w-full bg-[--panel] border hairline rounded-xl pl-9 pr-3 py-2 text-sm placeholder:text-[--cream-dim] focus:outline-none focus:border-[--gold-dim]">
+                </div>
+                <input id="pdAssignmentDate" onchange="pdRenderAssignment()" type="date"
+                  class="bg-[--panel] border hairline rounded-xl px-3 py-2 text-sm text-[--cream-dim] focus:outline-none focus:border-[--gold-dim]">
+                <button onclick="pdResetFilters()"
+                  class="px-4 py-2 rounded-xl gold-btn text-xs font-bold">Reset</button>
+              </div>
+
+              <div id="pdAssignmentContent" class="flex-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-sm muted text-center px-6 pb-8 hidden" id="pd-materi-empty">Materi akan tersedia setelah kelas
+          dimulai.</p>
+      </section>
+
+    </div>
+    <!-- /programDetailView -->
+
+
+
+  </main>
+
+  <!-- Modal: Program Detail -->
+  <div id="programModalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this)closeProgramModal()">
+    <div class="modal-box overflow-hidden" style="max-width:760px; width:min(95vw,760px);">
+      <!-- Gradient Header -->
+      <div class="relative bg-gradient-to-br from-[--gold-soft] via-[#AA8535] to-[--gold] px-6 pt-6 pb-8">
+        <button onclick="closeProgramModal()"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center transition"
+          aria-label="Tutup">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <span
+          class="inline-flex items-center gap-1.5 bg-black/15 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-3">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10" />
+          </svg>
+          Program Tersedia
+        </span>
+        <h2 class="font-display text-2xl text-white leading-tight" id="programModalTitle">—</h2>
+      </div>
+
+      <!-- Period Badge (overlapping) -->
+      <div class="px-6 mt-5">
+        <div class="bg-white border hairline rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
+          <div class="w-8 h-8 rounded-lg bg-[--gold-soft]/10 flex items-center justify-center shrink-0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[10px] muted uppercase tracking-wider font-semibold">Periode Program</p>
+            <p class="text-xs font-bold text-[--cream]" id="programModalPeriod">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="px-6 py-5">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-1 h-4 rounded-full bg-[--gold-soft]"></div>
+          <p class="text-xs font-bold text-[--cream] uppercase tracking-wider">Deskripsi Program</p>
+        </div>
+        <p class="text-sm muted leading-relaxed" id="programModalBody"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t hairline py-8">
+    <p class="text-center text-xs muted tracking-wide">Copyright © 2026 <span class="gold-text">Noora Quran</span>. All
+      rights reserved.</p>
+  </footer>
+  <script src="./assets/js/index.js"></script>
+
+
+
+</body>
+
+</html>
