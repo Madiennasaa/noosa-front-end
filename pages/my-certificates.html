@@ -1,0 +1,397 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noora · Quran — Rapor & Sertifikat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2pdf for real PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/my-certificates.css">
+
+</head>
+
+<body class="min-h-screen flex flex-col justify-between">
+
+  <div>
+    <!-- Top Nav -->
+    <header class="sticky top-0 z-30 backdrop-blur-md border-b hairline" style="background:rgba(246,244,239,0.85);">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-[68px]">
+        <div class="flex items-center gap-3">
+          <button id="menuToggle" onclick="toggleMobileNav()"
+            class="md:hidden w-9 h-9 rounded-full ghost-btn flex items-center justify-center shrink-0"
+            aria-label="Buka menu">
+            <svg id="menuIconOpen" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menuIconClose" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" class="hidden">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <a href="../index.html" class="flex items-center gap-3">
+            <img src="../assets/images/noora-logo.png" alt="Noora Quran"
+              class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-[--hair]">
+            <div>
+              <p class="font-display text-2xl leading-none tracking-wide text-[--cream]">Noora <span
+                  class="gold-text">Quran</span></p>
+              <p class="text-[10px] tracking-[0.25em] muted uppercase mt-0.5">Learning Portal</p>
+            </div>
+          </a>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="../index.html"
+            class="flex items-center gap-2 px-4 py-2 rounded-full tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 11.5 12 4l9 7.5" />
+              <path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" />
+            </svg>
+            Home
+          </a>
+          <a href="./my-programs.html"
+            class="flex items-center gap-2 px-4 py-2 rounded-full tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7.5V12l3 2" />
+            </svg>
+            Programku
+          </a>
+          <a href="./my-certificates.html"
+            class="flex items-center gap-2 px-4 py-2 rounded-full tab-active text-sm font-medium">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M8 3h6l4 4v14H8z" />
+              <circle cx="15" cy="17" r="3.2" />
+            </svg>
+            Sertifikat ku
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <button id="profileToggle" onclick="document.getElementById('profileMenu').classList.toggle('hidden')"
+              class="w-9 h-9 rounded-full bg-gradient-to-br from-[--gold-soft] to-[--gold-dim] flex items-center justify-center text-[11px] font-bold text-[#1A1508] shadow-sm">ID</button>
+
+            <div id="profileMenu"
+              class="hidden absolute right-0 top-12 w-56 rounded-xl border hairline bg-[--panel] shadow-xl overflow-hidden z-40">
+              <div class="px-4 py-3 border-b hairline">
+                <p class="text-sm font-semibold">Irma Damayanti</p>
+                <p class="text-[11px] muted truncate">777irmadamayanti@gmail.com</p>
+              </div>
+              <a href="./profile.html"
+                class="flex items-center gap-2.5 px-4 py-3 text-sm hover:bg-[--panel-2] transition">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B8903A" stroke-width="1.8">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" />
+                </svg>
+                Profil Saya
+              </a>
+              <button
+                class="w-full flex items-center gap-2.5 px-4 py-3 text-sm hover:bg-[--panel-2] transition text-left"
+                style="color:#B24444;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B24444" stroke-width="1.8">
+                  <path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />
+                  <path d="M16 17l5-5-5-5" />
+                  <path d="M21 12H9" />
+                </svg>
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <nav id="mobileNav" class="hidden md:hidden border-t hairline px-4 py-3 space-y-1"
+        style="background:rgba(246,244,239,0.98);">
+        <a href="../index.html"
+          class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 11.5 12 4l9 7.5" />
+            <path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" />
+          </svg>
+          Home
+        </a>
+        <a href="./my-programs.html"
+          class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5V12l3 2" />
+          </svg>
+          Programku
+        </a>
+        <a href="./my-certificates.html"
+          class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-active text-sm font-medium">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M8 3h6l4 4v14H8z" />
+            <circle cx="15" cy="17" r="3.2" />
+          </svg>
+          Sertifikat ku
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <!-- Header Banner Card -->
+      <div class="panel rounded-3xl p-6 sm:p-8 mb-8 overflow-hidden relative shadow-sm"
+        style="background: linear-gradient(135deg, #FFFFFF 0%, #FAF6EE 50%, #F5EFE4 100%); border: 1px solid var(--hair);">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+          <div class="max-w-xl">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold text-[#9C7A2E] bg-[#B8903A]/10 border border-[#B8903A]/25 mb-3">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M8 3h6l4 4v14H8z" />
+                <circle cx="15" cy="17" r="3.2" />
+              </svg>
+              <span>Rapor & Sertifikat Kelulusan</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[--cream] mb-2">Rapor &
+              Sertifikat</h1>
+            <p class="text-xs sm:text-sm muted leading-relaxed">Daftar kelulusan program pembelajaran, sertifikat
+              kelulusan resmi, dan rapor capaian belajar santri.</p>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="bg-white/90 border hairline rounded-2xl px-4 py-3 text-center shadow-2xs">
+              <p class="text-[10px] uppercase font-bold tracking-wider muted mb-0.5">Sertifikat Terbit</p>
+              <p class="text-xl font-extrabold text-[#9C7A2E]">3 Sertifikat</p>
+            </div>
+            <div class="bg-white/90 border hairline rounded-2xl px-4 py-3 text-center shadow-2xs">
+              <p class="text-[10px] uppercase font-bold tracking-wider muted mb-0.5">Predikat Terbaik</p>
+              <p class="text-xl font-extrabold text-[#358A52]">Mumtaz</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Card Table Container -->
+      <div class="panel rounded-3xl shadow-sm p-5 sm:p-7 bg-white/90">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-2 text-xs muted w-full sm:w-auto font-medium">
+            <span>Tampilkan</span>
+            <select id="entriesSelect" onchange="changeEntriesPerPage()"
+              class="bg-[#FAF8F5] border hairline rounded-xl px-3 py-1.5 text-xs font-semibold text-[--cream] focus:outline-none focus:border-[--gold-dim] cursor-pointer shadow-2xs">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+            </select>
+            <span>data</span>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs muted w-full sm:w-auto">
+            <label for="searchInput" class="font-medium shrink-0">Cari Data:</label>
+            <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Cari nama program..."
+              class="w-full sm:w-64 bg-[#FAF8F5] border hairline rounded-xl px-3.5 py-2 text-xs text-[--cream] placeholder-[--cream-dim] focus:outline-none focus:border-[--gold-dim] transition shadow-2xs">
+          </div>
+        </div>
+
+        <!-- Certificate Cards Grid Container -->
+        <div id="certificateGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6"></div>
+
+        <div
+          class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 pt-4 border-t hairline text-sm muted">
+          <div id="showingEntriesText" class="text-xs sm:text-sm font-medium muted">
+            Showing 1 to 3 of 3 entries
+          </div>
+          <div class="flex items-center gap-1.5" id="paginationControls">
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="border-t hairline py-8">
+    <p class="text-center text-xs muted tracking-wide">Copyright © 2026 <span class="gold-text">Noora Quran</span>. All
+      rights reserved.</p>
+  </footer>
+
+  <div id="toastNotification"
+    class="fixed bottom-6 right-6 bg-[#231F17] text-[#F6F4EF] border border-[--gold-dim] px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-8 pointer-events-none">
+    <div class="w-8 h-8 rounded-full bg-[--gold-soft]/20 text-[--gold-soft] flex items-center justify-center shrink-0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 6L9 17l-5-5" />
+      </svg>
+    </div>
+    <div>
+      <p class="text-sm font-semibold gold-text" id="toastTitle">Berhasil</p>
+      <p class="text-xs muted" id="toastMessage">Sertifikat berhasil diunduh.</p>
+    </div>
+  </div>
+
+  <!-- PRINT AREA WRAPPER FOR PRINT ACCURACY -->
+  <div id="printAreaWrapper">
+    <!-- MODAL: LIHAT NILAI (RAPOR DETAIL) -->
+    <div id="modalNilai" class="modal-backdrop hidden" onclick="if(event.target === this) closeModalNilai()">
+      <div class="modal-box p-6 relative animate-in fade-in zoom-in-95 duration-200">
+        <div class="flex items-center justify-between border-b hairline pb-4 mb-5 no-print">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full border hairline bg-[--panel-2] text-[--gold-soft] flex items-center justify-center font-bold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14 2H6a2 2 0 0 1-2 2v16a2 2 0 0 1 2 2h12a2 2 0 0 1 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-[--cream] font-display" id="modalNilaiProgramTitle">Rapor Hasil Belajar
+              </h3>
+              <p class="text-xs muted">Santri: <span class="font-semibold text-[--cream]">Irma Damayanti</span></p>
+            </div>
+          </div>
+          <button onclick="closeModalNilai()"
+            class="w-8 h-8 rounded-full hover:bg-[--panel-2] flex items-center justify-center muted hover:text-[--gold-soft] transition">
+            ✕
+          </button>
+        </div>
+
+        <!-- Clean Rapor Printable Content -->
+        <div id="printableArea" class="p-2">
+          <div class="text-center mb-6 pb-4 border-b border-amber-900/20">
+            <h2 class="font-display text-2xl font-bold tracking-wide text-amber-950 uppercase">NOORA QURAN LEARNING
+              PORTAL</h2>
+            <p class="text-xs text-amber-800 font-semibold tracking-wider">RAPOR HASIL EVALUASI CAPAIAN BELAJAR</p>
+          </div>
+
+          <div class="bg-[--panel-2] rounded-xl p-4 border hairline mb-5 grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <span class="muted block uppercase tracking-wider text-[10px]">Nama Santri</span>
+              <span class="font-bold text-[--cream] text-sm">Irma Damayanti</span>
+            </div>
+            <div>
+              <span class="muted block uppercase tracking-wider text-[10px]">ID Santri</span>
+              <span class="font-bold text-[--cream] text-sm">NRA-2025-0891</span>
+            </div>
+            <div>
+              <span class="muted block uppercase tracking-wider text-[10px]">Program Studi</span>
+              <span class="font-semibold gold-text text-xs" id="modalNilaiBadge">Qaidah Nuraniyah</span>
+            </div>
+            <div>
+              <span class="muted block uppercase tracking-wider text-[10px]">Tanggal Kelulusan</span>
+              <span class="font-semibold text-[--cream]" id="modalNilaiTanggal">12 Mei 2025</span>
+            </div>
+          </div>
+
+          <div class="overflow-hidden rounded-xl border hairline mb-5 bg-white">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead class="bg-[--panel-2] text-[--cream] font-bold border-b hairline">
+                <tr>
+                  <th class="py-2.5 px-3 border-r hairline">KOMPONEN PENILAIAN</th>
+                  <th class="py-2.5 px-3 text-center border-r hairline">BOBOT</th>
+                  <th class="py-2.5 px-3 text-center border-r hairline">NILAI</th>
+                  <th class="py-2.5 px-3 text-center">PREDIKAT</th>
+                </tr>
+              </thead>
+              <tbody id="modalNilaiTableBody" class="divide-y hairline text-[--cream]">
+              </tbody>
+              <tfoot class="bg-[--panel-2] font-bold text-[--cream] border-t hairline">
+                <tr>
+                  <td colspan="2" class="py-3 px-3 border-r hairline">NILAI AKHIR KUMULATIF</td>
+                  <td class="py-3 px-3 text-center gold-text text-sm border-r hairline" id="modalNilaiTotalScore">94.5
+                  </td>
+                  <td class="py-3 px-3 text-center">
+                    <span class="status-done px-2.5 py-0.5 rounded-full text-[11px]"
+                      id="modalNilaiPredikat">Mumtaz</span>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="bg-[--panel-2] border hairline rounded-xl p-3.5 mb-6 text-xs text-[--cream]">
+            <span class="font-bold block mb-1 flex items-center gap-1.5 gold-text">
+              Catatan & Apresiasi Pengajar:
+            </span>
+            <p id="modalNilaiCatatan" class="italic muted">
+              "Alhamdulillah, ananda Irma menunjukkan ketekunan luar biasa. Tajwid dan makharijul huruf sudah sangat
+              baik dan makhraj fasih. Pertahankan dan amalkan."
+            </p>
+          </div>
+
+          <div class="flex justify-between items-end pt-4 border-t hairline text-center text-xs">
+            <div>
+              <p class="muted text-[10px]">Head Academic Noora Quran</p>
+              <p class="font-arabic text-lg my-2 text-[--cream]">Ust. Ahmad Mubarak, Lc.</p>
+              <p class="font-semibold text-[--cream]">Ust. Ahmad Mubarak, Lc.</p>
+            </div>
+            <div>
+              <p class="muted text-[10px]">Pengajar Program</p>
+              <p class="font-arabic text-lg my-2 text-[--cream]">Ustadzah Fatimah, S.Pd.I</p>
+              <p class="font-semibold text-[--cream]">Ustadzah Fatimah, S.Pd.I</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 border-t hairline pt-4 mt-6 no-print">
+          <button onclick="closeModalNilai()" class="px-4 py-2 rounded-full text-xs font-semibold ghost-btn transition">
+            Tutup
+          </button>
+          <button onclick="printRapor()"
+            class="px-4 py-2 rounded-full text-xs font-semibold gold-btn flex items-center gap-1.5 transition shadow-xs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            Cetak Rapor
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN CERTIFICATE PDF TEMPLATE FOR REAL PDF EXPORT -->
+  <div id="pdfCertTemplate" class="hidden"
+    style="width: 800px; padding: 40px; background: #FFFDF9; border: 12px double #B8903A; font-family: 'Cormorant Garamond', serif; color: #231F17; text-align: center; position: absolute; left: -9999px;">
+    <div style="border: 2px solid #C9A24B; padding: 30px;">
+      <h1 style="font-size: 34px; margin: 0; color: #9C7A2E; letter-spacing: 2px;">NOORA QURAN</h1>
+      <p
+        style="font-size: 14px; font-family: 'Manrope', sans-serif; letter-spacing: 4px; color: #786E5C; margin-top: 5px; text-transform: uppercase;">
+        Sertifikat Kelulusan Resmi</p>
+
+      <div style="margin: 30px 0; border-top: 1px solid #E3DECF; border-bottom: 1px solid #E3DECF; padding: 20px 0;">
+        <p style="font-size: 16px; font-family: 'Manrope', sans-serif; color: #786E5C;">Diberikan Kepada:</p>
+        <h2 style="font-size: 36px; color: #231F17; margin: 10px 0; font-weight: 700;">IRMA DAMAYANTI</h2>
+        <p style="font-size: 13px; font-family: 'Manrope', sans-serif; color: #9C7A2E;">ID Santri: NRA-2025-0891</p>
+      </div>
+
+      <p style="font-size: 16px; font-family: 'Manrope', sans-serif; color: #231F17;">Telah menyelesaikan dan dinyatakan
+        <strong style="color: #3F9A60;">LULUS (MUMTAZ)</strong> pada program:</p>
+      <h3 id="pdfCertTitle" style="font-size: 28px; color: #9C7A2E; margin: 15px 0;">QAIDAH NURANIYAH</h3>
+      <p id="pdfCertDate" style="font-size: 13px; font-family: 'Manrope', sans-serif; color: #786E5C;">Tanggal
+        Kelulusan: 15 Januari 2025</p>
+
+      <div
+        style="display: flex; justify-content: space-between; margin-top: 50px; font-family: 'Manrope', sans-serif; font-size: 12px;">
+        <div>
+          <p style="color: #786E5C;">Head Academic</p>
+          <p style="font-family: 'Amiri', serif; font-size: 20px; margin: 15px 0; color: #231F17;">Ust. Ahmad Mubarak,
+            Lc.</p>
+          <p style="font-weight: 700;">Ust. Ahmad Mubarak, Lc.</p>
+        </div>
+        <div>
+          <p style="color: #786E5C;">Pengajar Program</p>
+          <p style="font-family: 'Amiri', serif; font-size: 20px; margin: 15px 0; color: #231F17;">Ustadzah Fatimah,
+            S.Pd.I</p>
+          <p style="font-weight: 700;">Ustadzah Fatimah, S.Pd.I</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/my-certificates.js"></script>
+
+
+
+</body>
+
+</html>

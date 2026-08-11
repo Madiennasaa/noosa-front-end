@@ -1,0 +1,464 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noora · Quran — Rapor & Detail PR</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/progress-report.css">
+
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+<div>
+  <!-- Top Nav -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b hairline" style="background:rgba(246,244,239,0.85);">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-[68px]">
+      <div class="flex items-center gap-3">
+        <button id="menuToggle" onclick="toggleMobileNav()" class="md:hidden w-9 h-9 rounded-full ghost-btn flex items-center justify-center shrink-0" aria-label="Buka menu">
+          <svg id="menuIconOpen" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menuIconClose" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="hidden"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <a href="../index.html" class="flex items-center gap-3">
+          <img src="../assets/images/noora-logo.png" alt="Noora Quran" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-[--hair]">
+          <div>
+            <p class="font-display text-2xl leading-none tracking-wide text-[--cream]">Noora <span class="gold-text">Quran</span></p>
+            <p class="text-[10px] tracking-[0.25em] muted uppercase mt-0.5">Learning Portal</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="../index.html" class="flex items-center gap-2 px-4 py-2 rounded-full tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+          Home
+        </a>
+        <a href="./my-programs.html" class="flex items-center gap-2 px-4 py-2 rounded-full tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          Programku
+        </a>
+        <a href="./my-certificates.html" class="flex items-center gap-2 px-4 py-2 rounded-full tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h6l4 4v14H8z"/><circle cx="15" cy="17" r="3.2"/></svg>
+          Sertifikat ku
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <button id="profileToggle" onclick="document.getElementById('profileMenu').classList.toggle('hidden')" class="w-9 h-9 rounded-full bg-gradient-to-br from-[--gold-soft] to-[--gold-dim] flex items-center justify-center text-[11px] font-bold text-[#1A1508] shadow-sm">ID</button>
+
+          <div id="profileMenu" class="hidden absolute right-0 top-12 w-56 rounded-xl border hairline bg-[--panel] shadow-xl overflow-hidden z-40">
+            <div class="px-4 py-3 border-b hairline">
+              <p class="text-sm font-semibold">Irma Damayanti</p>
+              <p class="text-[11px] muted truncate">777irmadamayanti@gmail.com</p>
+            </div>
+            <a href="./profile.html" class="flex items-center gap-2.5 px-4 py-3 text-sm hover:bg-[--panel-2] transition">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B8903A" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+              Profil Saya
+            </a>
+            <button class="w-full flex items-center gap-2.5 px-4 py-3 text-sm hover:bg-[--panel-2] transition text-left" style="color:#B24444;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B24444" stroke-width="1.8"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav id="mobileNav" class="hidden md:hidden border-t hairline px-4 py-3 space-y-1" style="background:rgba(246,244,239,0.98);">
+      <a href="../index.html" class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        Home
+      </a>
+      <a href="./my-programs.html" class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        Programku
+      </a>
+      <a href="./my-certificates.html" class="flex items-center gap-2 px-4 py-2.5 rounded-lg tab-idle text-sm font-medium hover:text-[--gold-soft] transition">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h6l4 4v14H8z"/><circle cx="15" cy="17" r="3.2"/></svg>
+        Sertifikat ku
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 pb-16">
+    <!-- Top Action & Title Row -->
+    <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-[--cream] tracking-tight uppercase font-display">
+          PR <span class="gold-text" id="prBreadcrumbTitle">- Detail & Rapor Pengerjaan</span>
+        </h1>
+      </div>
+      
+      <div>
+        <a href="../index.html" class="ghost-btn hover:border-[--gold-dim] hover:text-[--gold-soft] px-4 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-2 transition shadow-xs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Kembali ke Dashboard
+        </a>
+      </div>
+    </div>
+
+    <!-- VIEW 1: INSTRUCTION PAGE -->
+    <div id="viewInstruction" class="panel rounded-3xl shadow-sm p-8 sm:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Side (Hero Header & Primary Actions - 5 cols) -->
+        <div class="lg:col-span-5 flex flex-col justify-between h-full p-6 rounded-2xl bg-gradient-to-b from-[--panel-2] to-white border hairline shadow-xs">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[--gold-soft]/10 text-[--gold-soft] border border-[--gold-dim]/30 uppercase tracking-wider mb-3">Evaluasi PR Noora</span>
+            <h2 class="text-xl sm:text-2xl font-bold font-display tracking-tight text-[--cream] leading-snug mb-4" id="prTitleHeader">PR Mudud Pekan 1 - Pendahuluan dan Thabi'i</h2>
+            
+            <div class="space-y-2.5 mb-6">
+              <div class="flex items-center justify-between p-3 rounded-xl bg-white border hairline text-xs">
+                <span class="muted font-medium flex items-center gap-2">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                  Jumlah Soal
+                </span>
+                <strong class="text-sm font-extrabold text-[--cream]" id="prTotalQuestions">7 Soal</strong>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-white border hairline text-xs">
+                <span class="muted font-medium flex items-center gap-2">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Alokasi Waktu
+                </span>
+                <strong class="text-sm font-extrabold text-[--gold-soft]" id="prDuration">5 Menit</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-10 border-t hairline space-y-2.5" id="instructionActions">
+            <button id="btnStartPR" onclick="startPR()" class="btn-green w-full py-3 rounded-xl font-bold text-xs shadow-md hover:shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+              Mulai Kerjakan
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <a href="../index.html" class="ghost-btn w-full py-2.5 rounded-xl font-semibold text-xs transition flex items-center justify-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Kembali ke Dashboard
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side (Guidelines Steps - 7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="border-b hairline pb-3">
+            <h3 class="text-base font-bold text-[--cream] font-display">Panduan Pengerjaan PR</h3>
+            <p class="text-xs muted mt-0.5">Harap baca petunjuk di bawah sebelum memulai pengerjaan</p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-white border hairline flex gap-3.5 items-start hover:border-[--gold-dim]/30 transition">
+              <div class="w-7 h-7 rounded-lg bg-[--gold-soft]/15 text-[--gold-soft] flex items-center justify-center shrink-0 font-bold text-xs">1</div>
+              <div>
+                <p class="font-bold text-xs text-[--cream] mb-0.5">Browser &amp; Koneksi Disarankan</p>
+                <p class="muted text-xs leading-relaxed">Gunakan <strong>Google Chrome versi terbaru</strong> dan pastikan koneksi internet Anda stabil.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white border hairline flex gap-3.5 items-start hover:border-[--gold-dim]/30 transition">
+              <div class="w-7 h-7 rounded-lg bg-[--gold-soft]/15 text-[--gold-soft] flex items-center justify-center shrink-0 font-bold text-xs">2</div>
+              <div>
+                <p class="font-bold text-xs text-[--cream] mb-0.5">Baca Petunjuk Soal</p>
+                <p class="muted text-xs leading-relaxed">Pahami seluruh petunjuk sebelum menekan tombol <strong>"Mulai Kerjakan"</strong>.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white border hairline flex gap-3.5 items-start hover:border-[--gold-dim]/30 transition">
+              <div class="w-7 h-7 rounded-lg bg-[--gold-soft]/15 text-[--gold-soft] flex items-center justify-center shrink-0 font-bold text-xs">3</div>
+              <div>
+                <p class="font-bold text-xs text-[--cream] mb-0.5">Ketelitian Jawaban</p>
+                <p class="muted text-xs leading-relaxed">Periksa kembali jawaban sebelum lanjut. Hubungi pengajar jika mengalami kendala teknis.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white border hairline flex gap-3.5 items-start hover:border-[--gold-dim]/30 transition">
+              <div class="w-7 h-7 rounded-lg bg-[--gold-soft]/15 text-[--gold-soft] flex items-center justify-center shrink-0 font-bold text-xs">4</div>
+              <div>
+                <p class="font-bold text-xs text-[--cream] mb-0.5">Simpan &amp; Kirim Jawaban</p>
+                <p class="muted text-xs leading-relaxed">Tekan <strong>"Selesai Pengerjaan"</strong>. Jawaban yang terkirim tidak dapat diubah kembali.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 text-center">
+            <p class="font-bold gold-text text-[11px] uppercase tracking-widest">Semoga sukses dalam pengerjaan</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- VIEW 2: QUESTION & QUIZ INTERFACE (MATCHING IMAGE 2.PNG) -->
+    <div id="viewQuiz" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div class="lg:col-span-3">
+        <div class="panel rounded-2xl shadow-sm p-6">
+          <div class="flex items-center justify-between border-b hairline pb-4 mb-6">
+            <h2 class="text-lg font-bold text-[--cream] font-display" id="questionNumberTitle">Soal No. 01</h2>
+            <div class="bg-[--panel-2] border hairline rounded-lg px-3 py-1.5 text-xs font-bold gold-text flex items-center gap-2 shadow-xs">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="quizTimer">0 jam : 5 menit : 00 detik</span>
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <p class="text-sm font-semibold text-[--cream] leading-relaxed mb-6" id="questionText">
+              1. Berikut adalah cara berhenti pada akhir kata di dalam Al Qur'an yang benar:
+            </p>
+            <div class="space-y-3" id="optionsContainer">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between border-t hairline pt-5">
+            <button id="btnPrevQuestion" onclick="prevQuestion()" class="ghost-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              Sebelumnya
+            </button>
+
+            <div class="flex items-center gap-3">
+              <button id="btnNextQuestion" onclick="nextQuestion()" class="btn-green px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition">
+                <span>Selanjutnya</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+
+              <button id="btnSubmitPR" onclick="confirmSubmit()" class="hidden gold-btn px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm transition">
+                Selesai Pengerjaan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-1">
+        <div class="panel rounded-2xl shadow-sm p-5 sticky top-24">
+          <h3 class="text-sm font-bold text-[--cream] mb-4 flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Nomor Soal
+          </h3>
+
+          <div class="grid grid-cols-4 gap-2" id="numberPaletteGrid">
+          </div>
+
+          <div class="mt-6 pt-4 border-t hairline space-y-2 text-[11px] muted">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-md bg-[--gold-soft] shadow-2xs"></span>
+              <span class="font-medium text-[--cream]">Soal Aktif</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-md bg-[#3F9A60] shadow-2xs"></span>
+              <span class="font-medium text-[--cream]">Sudah Dijawab</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-md bg-[#FAF8F5] border border-dashed border-[#B8903A]/50"></span>
+              <span class="font-medium text-[--cream-dim]">Belum Dijawab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: COMPLETION / RESULT PAGE — Elegant Modern -->
+    <div id="viewCompletion" class="hidden">
+      <!-- Soft success header -->
+      <div class="panel rounded-2xl shadow-sm overflow-hidden mb-8">
+        <div class="py-8 sm:py-10 text-center" style="background:var(--panel-2);">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,var(--gold-soft),var(--gold));box-shadow:0 8px 24px rgba(184,144,58,0.25);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[--cream] font-display tracking-tight mb-2">Pengerjaan Selesai</h2>
+          <p class="text-sm muted max-w-md mx-auto leading-relaxed">Jawaban Anda telah tersimpan. Berikut adalah ringkasan hasil pengerjaan PR ini.</p>
+        </div>
+
+        <!-- Score summary row -->
+        <div class="grid grid-cols-3 divide-x hairline border-t hairline">
+          <div class="py-5 text-center">
+            <p class="text-[11px] uppercase tracking-wider muted font-semibold mb-1">Jumlah Soal</p>
+            <p class="text-2xl font-extrabold text-[--cream]" id="resultTotalQ">7</p>
+          </div>
+          <div class="py-5 text-center">
+            <p class="text-[11px] uppercase tracking-wider muted font-semibold mb-1">Jawaban Benar</p>
+            <p class="text-2xl font-extrabold" style="color:#3F9A60;" id="resultCorrectQ">0</p>
+          </div>
+          <div class="py-5 text-center">
+            <p class="text-[11px] uppercase tracking-wider muted font-semibold mb-1">Nilai Akhir</p>
+            <p class="text-2xl font-extrabold gold-text" id="resultScore">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions review -->
+      <div class="mb-3 flex items-center gap-2">
+        <div class="w-1 h-5 rounded-full" style="background:var(--gold-soft);"></div>
+        <h3 class="text-sm font-bold text-[--cream] uppercase tracking-wider">Review Jawaban</h3>
+      </div>
+      <div id="resultQuestionsContainer" class="mb-8"></div>
+
+      <!-- Actions -->
+      <div class="flex items-center justify-center gap-3 pb-4">
+        <a href="../index.html" class="ghost-btn px-6 py-3 rounded-xl font-semibold text-sm transition inline-flex items-center gap-2 hover:border-[--gold-dim] hover:text-[--gold-soft]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Kembali ke Dashboard
+        </a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="border-t hairline py-8">
+  <p class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs muted tracking-wide">Copyright © 2026 <span class="gold-text">Noora Quran</span>. All rights reserved.</p>
+</footer>
+
+<!-- MODAL: CONFIRM SUBMIT PR -->
+<div id="modalConfirmSubmit" class="modal-backdrop hidden" onclick="if(event.target === this) closeModalConfirm()">
+  <div class="modal-box p-6 text-center animate-in fade-in zoom-in-95 duration-200">
+    <div class="w-12 h-12 rounded-full bg-amber-500/10 text-amber-600 mx-auto mb-4 flex items-center justify-center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+    </div>
+    <h3 class="text-lg font-bold text-[--cream] mb-2 font-display">Selesaikan Pengerjaan PR?</h3>
+    <p class="text-xs muted mb-6" id="confirmAnsweredSummary">
+      Anda telah menjawab 7 dari 7 soal. Apakah Anda yakin ingin mengakhiri dan menyimpan jawaban?
+    </p>
+
+    <div class="flex items-center justify-center gap-3">
+      <button onclick="closeModalConfirm()" class="px-5 py-2.5 rounded-xl text-xs font-semibold ghost-btn">
+        Periksa Kembali
+      </button>
+      <button onclick="submitFinalAnswers()" class="px-6 py-2.5 rounded-xl text-xs font-bold btn-green shadow-sm">
+        Ya, Selesaikan
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT AREA WRAPPER FOR RAPOR / NILAI FULL MODAL (EXACT MATCHING IMAGE.PNG) -->
+<div id="printAreaWrapper">
+  <div id="modalNilaiPR" class="modal-backdrop hidden" onclick="if(event.target === this) closeModalNilaiPR()">
+    <div class="modal-box p-6 relative animate-in fade-in zoom-in-95 duration-200">
+      <div class="flex items-center justify-between border-b hairline pb-4 mb-5 no-print">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full border hairline bg-[--panel-2] text-[--gold-soft] flex items-center justify-center font-bold">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 1-2 2v16a2 2 0 0 1 2 2h12a2 2 0 0 1 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-[--cream] font-display" id="modalNilaiPRTitle">RAPOR DAN SERTIFIKAT CAPAIAN PR</h3>
+            <p class="text-xs muted">Santri: <span class="font-semibold text-[--cream]">Irma Damayanti</span></p>
+          </div>
+        </div>
+        <button onclick="closeModalNilaiPR()" class="w-8 h-8 rounded-full hover:bg-[--panel-2] flex items-center justify-center muted hover:text-[--gold-soft] transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- FULL UNTRUNCATED DETAILED RAPOR & SERTIFIKAT MATCHING IMAGE.PNG -->
+      <div id="printableArea" class="p-3 sm:p-5 rounded-2xl bg-gradient-to-b from-[#FFFFFF] to-[#FAF8F5] border border-[#EBE5D8]">
+        <div class="text-center mb-6 pb-4 border-b border-[#E6DEC8]">
+          <h2 class="font-display text-2xl font-bold tracking-wider text-[#2C251D] uppercase">NOORA QURAN LEARNING PORTAL</h2>
+          <p class="text-[11px] text-[#A3813B] font-semibold tracking-[0.2em] uppercase mt-1">Rapor Dan Sertifikat Hasil Evaluasi PR</p>
+        </div>
+
+        <div class="bg-[#F8F5EF] rounded-2xl p-4 border border-[#EAE3D2] mb-5 grid grid-cols-2 gap-4 text-xs">
+          <div>
+            <span class="muted block uppercase tracking-wider text-[9px] font-semibold">Nama Santri</span>
+            <span class="font-bold text-[#2C251D] text-sm">Irma Damayanti</span>
+          </div>
+          <div>
+            <span class="muted block uppercase tracking-wider text-[9px] font-semibold">ID Santri</span>
+            <span class="font-bold text-[#2C251D] text-sm">NRA-2025-0891</span>
+          </div>
+          <div>
+            <span class="muted block uppercase tracking-wider text-[9px] font-semibold">Judul PR</span>
+            <span class="font-semibold text-[#9C7A2E] text-xs" id="modalPRName">PR Mudud Pekan 1 - Pendahuluan dan Thabi'i</span>
+          </div>
+          <div>
+            <span class="muted block uppercase tracking-wider text-[9px] font-semibold">Status Kelulusan</span>
+            <span class="font-bold text-[#358A52] inline-flex items-center gap-1">✓ LULUS (MUMTAZ)</span>
+          </div>
+        </div>
+
+        <!-- Comprehensive Detailed Grades Table -->
+        <div class="overflow-hidden rounded-2xl border border-[#E8E1D0] mb-5 bg-white shadow-2xs">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="bg-[#F6F2E9] text-[#2C251D] font-bold border-b border-[#E8E1D0]">
+              <tr>
+                <th class="py-3 px-4 border-r border-[#E8E1D0]">KOMPONEN EVALUASI PR</th>
+                <th class="py-3 px-3 text-center border-r border-[#E8E1D0]">BOBOT</th>
+                <th class="py-3 px-3 text-center border-r border-[#E8E1D0]">NILAI</th>
+                <th class="py-3 px-3 text-center">PREDIKAT</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#F0EA9D]/30 text-[#2C251D]">
+              <tr>
+                <td class="py-3 px-4 font-medium border-r border-[#E8E1D0]">Ketepatan Soal Pilihan Ganda (7 Soal)</td>
+                <td class="py-3 px-3 text-center muted border-r border-[#E8E1D0]">40%</td>
+                <td class="py-3 px-3 text-center font-bold border-r border-[#E8E1D0]">100</td>
+                <td class="py-3 px-3 text-center font-semibold text-[#358A52]">Mumtaz</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium border-r border-[#E8E1D0]">Pemahaman Hukum Mad Thabi'i & Waqaf</td>
+                <td class="py-3 px-3 text-center muted border-r border-[#E8E1D0]">30%</td>
+                <td class="py-3 px-3 text-center font-bold border-r border-[#E8E1D0]">96</td>
+                <td class="py-3 px-3 text-center font-semibold text-[#358A52]">Mumtaz</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium border-r border-[#E8E1D0]">Penerapan Kaidah Tilawah & Saktah</td>
+                <td class="py-3 px-3 text-center muted border-r border-[#E8E1D0]">30%</td>
+                <td class="py-3 px-3 text-center font-bold border-r border-[#E8E1D0]">95</td>
+                <td class="py-3 px-3 text-center font-semibold text-[#358A52]">Mumtaz</td>
+              </tr>
+            </tbody>
+            <tfoot class="bg-[#F6F2E9] font-bold text-[#2C251D] border-t border-[#E8E1D0]">
+              <tr>
+                <td colspan="2" class="py-3.5 px-4 border-r border-[#E8E1D0]">NILAI AKHIR KUMULATIF PR</td>
+                <td class="py-3.5 px-3 text-center text-[#9C7A2E] text-sm border-r border-[#E8E1D0]">97.3</td>
+                <td class="py-3.5 px-3 text-center">
+                  <span class="status-done px-3 py-1 rounded-full text-[11px] font-bold">Mumtaz (Lulus)</span>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="bg-[#F8F5EF] border border-[#EAE3D2] rounded-2xl p-4 mb-6 text-xs text-[#2C251D]">
+          <span class="font-bold block mb-1 flex items-center gap-1.5 text-[#9C7A2E]">
+            Catatan & Evaluasi Pengajar:
+          </span>
+          <p class="italic muted leading-relaxed">
+            "Alhamdulillah, ananda Irma telah menyelesaikan PR dengan sempurna tanpa kesalahan. Pertahankan ketelitian dan pemahaman makhraj."
+          </p>
+        </div>
+
+        <div class="flex justify-between items-end pt-4 border-t hairline text-center text-xs">
+          <div>
+            <p class="muted text-[10px]">Head Academic Noora Quran</p>
+            <p class="font-arabic text-lg my-2 text-[--cream]">Ust. Ahmad Mubarak, Lc.</p>
+            <p class="font-semibold text-[--cream]">Ust. Ahmad Mubarak, Lc.</p>
+          </div>
+          <div>
+            <p class="muted text-[10px]">Pengajar Program</p>
+            <p class="font-arabic text-lg my-2 text-[--cream]">Ustadzah Fatimah, S.Pd.I</p>
+            <p class="font-semibold text-[--cream]">Ustadzah Fatimah, S.Pd.I</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 border-t hairline pt-4 mt-6 no-print">
+        <a href="../index.html" class="px-4 py-2 rounded-full text-xs font-semibold ghost-btn transition">
+          Kembali ke Dashboard
+        </a>
+        <button onclick="window.print()" class="px-4 py-2 rounded-full text-xs font-semibold gold-btn flex items-center gap-1.5 transition shadow-xs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Cetak Rapor Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="../assets/js/progress-report.js"></script>
+
+
+
+</body>
+</html>
