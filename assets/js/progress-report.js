@@ -321,6 +321,14 @@
     document.getElementById("modalConfirmSubmit").classList.remove("hidden");
   }
 
+  function confirmStartPR() {
+    document.getElementById("modalConfirmStart").classList.remove("hidden");
+  }
+
+  function closeModalConfirmStart() {
+    document.getElementById("modalConfirmStart").classList.add("hidden");
+  }
+
   function closeModalConfirm() {
     document.getElementById("modalConfirmSubmit").classList.add("hidden");
   }
