@@ -322,6 +322,9 @@
   }
 
   function confirmStartPR() {
+    document.getElementById("modalStartPRName").innerText = document.getElementById("prTitleHeader").innerText;
+    document.getElementById("modalStartPRTotal").innerText = document.getElementById("prTotalQuestions").innerText;
+    document.getElementById("modalStartPRDuration").innerText = document.getElementById("prDuration").innerText;
     document.getElementById("modalConfirmStart").classList.remove("hidden");
   }
 

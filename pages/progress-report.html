@@ -335,20 +335,51 @@
 
 <!-- MODAL: CONFIRM START PR -->
 <div id="modalConfirmStart" class="modal-backdrop hidden" onclick="if(event.target === this) closeModalConfirmStart()">
-  <div class="modal-box p-6 text-center animate-in fade-in zoom-in-95 duration-200">
-    <div class="w-12 h-12 rounded-full bg-amber-500/10 text-amber-600 mx-auto mb-4 flex items-center justify-center">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+  <div class="modal-box p-0 overflow-hidden relative animate-in fade-in zoom-in-95 duration-200" style="max-width:480px;">
+
+    <!-- Header dengan gradient -->
+    <div class="px-6 pt-7 pb-6 text-center" style="background:linear-gradient(180deg,var(--panel-2),transparent);">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,var(--gold-soft),var(--gold));box-shadow:0 8px 24px rgba(184,144,58,0.25);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3 class="text-xl font-bold text-[--cream] font-display mb-1">Siap Memulai PR?</h3>
+      <p class="text-xs muted max-w-xs mx-auto leading-relaxed" id="modalStartPRName">
+        PR Pekan 3 - Idzhar Syafawi
+      </p>
     </div>
-    <h3 class="text-lg font-bold text-[--cream] mb-2 font-display">Mulai Pengerjaan PR?</h3>
-    <p class="text-xs muted mb-6">
-      Timer akan langsung berjalan setelah Anda menekan "Ya, Mulai". Pastikan Anda sudah siap dan koneksi internet stabil.
-    </p>
-    <div class="flex items-center justify-center gap-3">
-      <button onclick="closeModalConfirmStart()" class="px-5 py-2.5 rounded-xl text-xs font-semibold ghost-btn">
+
+    <!-- Ringkasan info -->
+    <div class="px-6">
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <div class="rounded-xl p-3 border hairline bg-white text-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="2" class="mx-auto mb-1.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <p class="text-[10px] muted uppercase tracking-wider font-semibold">Jumlah Soal</p>
+          <p class="text-sm font-extrabold text-[--cream]" id="modalStartPRTotal">7 Soal</p>
+        </div>
+        <div class="rounded-xl p-3 border hairline bg-white text-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="2" class="mx-auto mb-1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <p class="text-[10px] muted uppercase tracking-wider font-semibold">Waktu</p>
+          <p class="text-sm font-extrabold text-[--gold-soft]" id="modalStartPRDuration">5 Menit</p>
+        </div>
+      </div>
+
+      <!-- Catatan penting -->
+      <div class="rounded-xl p-3.5 mb-6 border flex gap-2.5 items-start" style="background:rgba(184,144,58,0.06);border-color:rgba(184,144,58,0.25);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="2" class="shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        <p class="text-[11px] muted leading-relaxed text-left">
+          Timer akan langsung berjalan setelah menekan <strong class="text-[--cream]">"Ya, Mulai Sekarang"</strong> dan tidak bisa dijeda. Pastikan koneksi stabil sebelum lanjut.
+        </p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-3 px-6 pb-6">
+      <button onclick="closeModalConfirmStart()" class="flex-1 px-5 py-3 rounded-xl text-xs font-semibold ghost-btn">
         Batal
       </button>
-      <button onclick="closeModalConfirmStart(); startPR();" class="px-6 py-2.5 rounded-xl text-xs font-bold btn-green shadow-sm">
-        Ya, Mulai
+      <button onclick="closeModalConfirmStart(); startPR();" class="flex-1 px-5 py-3 rounded-xl text-xs font-bold btn-green shadow-md flex items-center justify-center gap-2">
+        Ya, Mulai Sekarang
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
     </div>
   </div>
